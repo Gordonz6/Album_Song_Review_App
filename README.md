@@ -1,4 +1,23 @@
 # My Personal Project
+## 1. What Will My Application Do?
+
+I want to develop an application where you can create reviews for albums, songs or other music projects. In particular my application will have the following functions:
+- Create entries for albums or songs and enter descriptive information about said album/song like name, artist, release date, genre, etc.
+- Log scores and reviews for album/song entries.
+- Update scores and reviews for existing album/song entries.
+- Delete existing song/album entries.
+- View all albums/song entries and their scores and reviews (if they are reviewed).
+- Filter collection depending on genre, artist, score, or release.
+- See statistics on reviews, like number of reviews andaverage score given.
+
+
+## Who Will Use It?
+
+I believe anyone who enjoys music can use it. Obviously more hardcore music enjoyers would find it useful to be able to save and view muisc they've listened to and reviewed. Maybe someone who enjoys a certain genre of music or music from an artist would like to log and track the music retaining to those fields.
+
+## Why Am I Interested In This Project?
+
+I enjoy listening to music and in particular I am trying to get into and enjoy as much genres of music as I can. Having an application like this means I can organize, log, and view all the music I have/will listened to, reviewed, and scored. Additionally, I have many friends who also share this field of interest and with this I have an app where I can show them music I have reviewed.
 
 ## A subtitle
 
