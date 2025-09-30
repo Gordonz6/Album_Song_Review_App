@@ -19,11 +19,11 @@ I believe anyone who enjoys music can use it. Obviously more hardcore music enjo
 
 I enjoy listening to music and in particular I am trying to get into and enjoy as much genres of music as I can. Having an application like this means I can organize, log, and view all the music I have/will listened to, reviewed, and scored. Additionally, I have many friends who also share this field of interest and with this I have an app where I can show them music I have reviewed.
 
-## A subtitle
+## User Stories:
+- As a user, I want to be able to add an album or song to my collection with its name and artist.
+- As a user, I want to be able to add a score and review to an album or song.
+- As a user, I want to be able to view all albums or songs in my collection.
+- As a user, I want to be able to view an album or song along with its score and review.
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
 
 An example of text with **bold** and *italic* fonts.  
