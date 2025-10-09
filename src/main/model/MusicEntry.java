@@ -2,7 +2,7 @@ package model;
 
 // Represents a general music entry with a title, artist, score, and review
 public abstract class MusicEntry {
-    public String title;
+    protected String title;
     protected String artist;
     protected double score;
     protected String review;
