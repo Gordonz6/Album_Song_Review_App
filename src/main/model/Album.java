@@ -3,6 +3,8 @@ package model;
 import java.util.List;
 import java.util.ArrayList;
 
+// Represents an album entry with a title, artist, list of songs, score,
+// and review.
 public class Album extends MusicEntry{
     private List<Song> songs;
 

@@ -1,5 +1,6 @@
 package model;
 
+// Represents a song entry with a title, artist, score, and review.
 public class Song extends MusicEntry{
 
     // REQUIRES: title and artist has a non-zero length

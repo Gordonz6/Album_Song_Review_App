@@ -1,5 +1,6 @@
 package model;
 
+// Represents a general music entry with a title, artist, score, and review
 public abstract class MusicEntry {
     private String title;
     private String artist;

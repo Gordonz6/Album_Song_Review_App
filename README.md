@@ -7,8 +7,8 @@ I want to develop an application where you can create reviews for albums, songs 
 - Update scores and reviews for existing album/song entries.
 - Delete existing song/album entries.
 - View all albums/song entries and their scores and reviews (if they are reviewed).
-- Filter collection depending on genre, artist, score, or release.
-- See statistics on reviews, like number of reviews andaverage score given.
+- Filter collection depending on genre, artist, or, score.
+- See statistics on reviews, like number of reviews and average score given.
 
 
 ## Who Will Use It?
