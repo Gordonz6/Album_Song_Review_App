@@ -168,10 +168,10 @@ public class MusicReviewApp {
             System.out.println("Your collection is empty.");
         } else {
             System.out.println("\nCollection: ");
-        for (MusicEntry entry : myCollection.getMusicEntries()) {
-            System.out.println("------------------------------");
-            System.out.println(entry.getDetails());
-            System.out.println("------------------------------");
+            for (MusicEntry entry : myCollection.getMusicEntries()) {
+                System.out.println("------------------------------");
+                System.out.println(entry.getDetails());
+                System.out.println("------------------------------");
             }   
         }
     }
