@@ -1,7 +1,6 @@
 package model;
 
 public abstract class MusicEntry {
-    private String title;
 
     // REQUIRES: title and artist has a non-zero length
     // EFFECTS: constructs a music entry with given title and artist,
