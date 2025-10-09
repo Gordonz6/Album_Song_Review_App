@@ -4,25 +4,26 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class Album extends MusicEntry{
+    private List<Song> songs;
 
     // REQUIRES: title and artist has a non-zero length
     // EFFECTS: constructs an empty album with given title and artist,
     //          creates empty song list and sets default score to 0 and 
     //          review to "No review yet."
     public Album(String title, String artist) {
-        // stub
-        super(title, artist); 
+        super(title, artist);
+        songs = new ArrayList<Song>();
     }
 
     // REQUIRES: song is not null
     // MODIFIES: this
     // EFFECTS: adds the given song to this album's list of songs.
     public void addSong(Song song) {
-        // stub
+        songs.add(song);
     }
 
     // EFFECTS: returns the songs in album
     public List<Song> getSongs() {
-        return new ArrayList<Song>();
+        return songs;
     }
 }

@@ -2,6 +2,7 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,6 +25,7 @@ public class AlbumTest {
         assertEquals("The Strokes", testAlbum.getArtist());
         assertEquals(0.0, testAlbum.getScore());
         assertEquals("No review yet.", testAlbum.getReview());
+        assertTrue(testAlbum.getSongs().isEmpty());
     }
 
     @Test
@@ -36,10 +38,12 @@ public class AlbumTest {
 
     @Test
     void testAddSongMultiple() {
+        testAlbum.addSong(testSong2);
         testAlbum.addSong(testSong1);
         assertFalse(testAlbum.getSongs().isEmpty());
-        assertEquals(1, testAlbum.getSongs().size());
-        assertEquals(testSong1, testAlbum.getSongs().get(0));
+        assertEquals(2, testAlbum.getSongs().size());
+        assertEquals(testSong2, testAlbum.getSongs().get(0));
+        assertEquals(testSong1, testAlbum.getSongs().get(1));
     }
 
     @Test

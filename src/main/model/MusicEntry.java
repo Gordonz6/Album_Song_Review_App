@@ -1,12 +1,19 @@
 package model;
 
 public abstract class MusicEntry {
+    private String title;
+    private String artist;
+    private double score;
+    private String review;
 
     // REQUIRES: title and artist has a non-zero length
     // EFFECTS: constructs a music entry with given title and artist,
-    //          sets default score to 0 and review to "No review yet."
+    //          sets default score to 0.0 and review to "No review yet."
     public MusicEntry(String title, String artist) {
-        // stub
+        this.title = title;
+        this.artist = artist;
+        this.score = 0.0;
+        this.review = "No review yet.";
     }
 
     // REQUIRES: review has a non-zero length
@@ -14,26 +21,27 @@ public abstract class MusicEntry {
     // EFFECTS: sets this music entry's score and review to the given
     //          score and review
     public void addReview(double score, String review) {
-        // stub
+        this.score = score;
+        this.review = review;
     }
 
     // EFFECTS: returns this music entry's title
     public String getTitle() {
-        return ""; // stub
+        return title;
     }
 
     // EFFECTS: returns this music entry's artist
     public String getArtist() {
-        return ""; // stub
+        return artist;
     }
 
     // EFFECTS: returns this music entry's score
     public double getScore() {
-        return 0.0; // stub
+        return score; // stub
     }
 
     // EFFECTS: returns this music entry's review
     public String getReview() {
-        return ""; // stub
+        return review; // stub
     }
 }
