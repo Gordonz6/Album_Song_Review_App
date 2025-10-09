@@ -9,20 +9,24 @@ import model.MusicCollection;
 import model.MusicEntry;
 import model.Song;
 
+// Music review application
 public class MusicReviewApp {
     private MusicCollection myCollection;
     private Scanner input;
 
-
+    // EFFECTS: runs the music review application
     public MusicReviewApp() {
-        myCollection = new MusicCollection();
-        input = new Scanner(System.in);
         runMusicReview();
     }
 
+    // MODIFIES: this
+    // EFFECTS: processes user input
     private void runMusicReview() {
         boolean running = true;
         int command;
+
+        myCollection = new MusicCollection();
+        input = new Scanner(System.in);
 
         while (running) {
             displayMenu();
@@ -39,6 +43,7 @@ public class MusicReviewApp {
 
     }
 
+    // EFFECTS: displays menu of commands to users
     private void displayMenu() {
         System.out.println("\nSelect Command:");
         System.out.println("1. Add Album");
@@ -50,6 +55,8 @@ public class MusicReviewApp {
         System.out.println("0. Quit");
     }
 
+    // MODIFIES: this
+    // EFFECTS: processes user command
     private void processCommand(int command) {
         if (command == 1) {
             addAlbum();
@@ -68,33 +75,42 @@ public class MusicReviewApp {
         }
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds new album entry to myCollection
     private void addAlbum() {
         MusicEntry entry;
 
-        System.out.print("Enter album's title: ");
+        System.out.println("Enter album's title: ");
         String title = input.nextLine();
-        System.out.print("Enter album's artist: ");
+        title = input.nextLine();
+        System.out.println("Enter album's artist: ");
         String artist = input.nextLine();
         entry = new Album(title, artist);
         myCollection.addMusicEntry(entry);
         System.out.println("\nAdded Album: " + title + " by " + artist);
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds new song entry to myCollection
     private void addSong() {
         MusicEntry entry;
 
-        System.out.print("Enter song's title: ");
+        System.out.println("Enter song's title: ");
         String title = input.nextLine();
-        System.out.print("Enter song's artist: ");
+        title = input.nextLine();
+        System.out.println("Enter song's artist: ");
         String artist = input.nextLine();
         entry = new Song(title, artist);
         myCollection.addMusicEntry(entry);
         System.out.println("\nAdded Song: " + title + " by " + artist);
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds new song entry to user selected album entry in myCollection
     private void addSongToAlbum() {
         System.out.print("Album title: ");
         String albumTitle = input.nextLine();
+        albumTitle = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(albumTitle);
 
         Album targetAlbum = null;
@@ -106,7 +122,7 @@ public class MusicReviewApp {
         }
 
         if (targetAlbum == null) {
-            System.out.println("Album not found. ");
+            System.out.println("\nAlbum not found. ");
             return;
         }
 
@@ -115,12 +131,15 @@ public class MusicReviewApp {
         System.out.print("Enter song's artist: ");
         String artist = input.nextLine();
         targetAlbum.addSong(new Song(title, artist));
-        System.out.println("Added " + title + " to " + targetAlbum.getTitle());
+        System.out.println("\nAdded " + title + " to " + targetAlbum.getTitle());
     }
 
+    // MODIFIES: this
+    // EFFECTS: adds review and score to user selected entry in myCollection
     private void addReviewAndScore() {
         System.out.print("Entry title: ");
         String title = input.nextLine();
+        title = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
         if (matches.isEmpty()) {
             System.out.println("No entries found.");
@@ -134,101 +153,40 @@ public class MusicReviewApp {
         double score = input.nextDouble();
         System.out.print("Enter entry's review: ");
         String review = input.nextLine();
+        review = input.nextLine();
         entry.setReview(score, review);
-        System.out.println("Review added!");
-
-        // String title = "";
-        // List<MusicEntry> matches = new ArrayList<>();
-        // boolean entriesNotFound = true;
-
-        // while (entriesNotFound) {
-        //     System.out.print("\nEnter entry's title: ");
-        //     title = input.next();
-        //     matches = myCollection.findEntriesByTitle(title);
-        //     entriesNotFound = matches.isEmpty();
-        //     if (entriesNotFound) {
-        //         System.out.println("No entries found with given title.");
-        //     }
-        // }
-
-        // MusicEntry entry = selectEntry(matches);
-
-        // System.out.print("Enter a score [0.0-5.0]: ");
-        // double score = input.nextDouble();
-        // System.out.print("Enter a brief review: ");
-        // String review = input.nextLine();
-
-        // entry.setReview(score, review);
+        System.out.println("\nReview added!");
     }
 
-
-
+    // EFFECTS: displays all entries in myCollection
     private void viewAllItems() {
         if (myCollection.getMusicEntries().isEmpty()) {
             System.out.println("Your collection is empty.");
         } else {
             System.out.println("\nCollection: ");
+            System.out.println("------------------------------");
             for (MusicEntry entry : myCollection.getMusicEntries()) {
-                System.out.println("------------------------------");
                 System.out.println(entry.getDetails());
                 System.out.println("------------------------------");
             }   
         }
     }
 
-    //     if (myCollection.getMusicEntries().isEmpty()) {
-    //         System.out.println("Your collection is empty.");
-    //     } else {
-    //         System.out.println("\nYour Collection:");
-    //         for (MusicEntry item : myCollection.getMusicEntries()) {
-    //             System.out.println(item);
-    //         }
-    //     }
-    // }
-
-    // private void viewSpecificItems() {
-    //     String title = "";
-    //     List<MusicEntry> matches = new ArrayList<>();
-    //     boolean entriesNotFound = true;
-
-    //     while (entriesNotFound) {
-    //         System.out.print("\nEnter entry's title: ");
-    //         title = input.next();
-    //         matches = myCollection.findEntriesByTitle(title);
-    //         entriesNotFound = matches.isEmpty();
-    //         if (entriesNotFound) {
-    //             System.out.println("No entries found with given title.");
-    //         }
-    //     }
-        
-    //     MusicEntry entry = selectEntry(matches);
-
-    //     System.out.println("\nDetails: ");
-    //     System.out.println("\t" + entry.getTitle() + " by " + entry.getArtist());
-    //     System.out.println("\tScore: " + entry.getScore());
-    //     System.out.println("\tReview: " + entry.getReview());
-
-    //     if (entry instanceof Album) {
-    //         displayAlbum(null);
-    //     }
-    // }
-
+    // EFFECTS: display spe
     private void viewItem() {
         System.out.print("Enter entry's title: ");
         String title = input.nextLine();
+        title = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
 
         if (matches.isEmpty()) {
-            System.out.println("No entries found with given title.");
+            System.out.println("\nNo entries found with given title.");
         } else {
+            System.out.println("------------------------------");
             for (MusicEntry entry : matches) {
-                System.out.println("------------------------------");
                 System.out.println(entry.getDetails());
                 System.out.println("------------------------------");
             }
         }
     }
-    // private MusicEntry selectEntry(List<MusicEntry> matches) {
-    //     return null;
-    // }
 }
