@@ -1,5 +1,6 @@
 package ui;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -91,21 +92,73 @@ public class MusicReviewApp {
     }
 
     private void addReviewAndScore() {
-        System.out.print("\nEnter entry's title: ");
-        String title = input.next();
-        List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
+        String title = "";
+        List<MusicEntry> matches = new ArrayList<>();
+        boolean entriesNotFound = true;
 
-        if (matches.isEmpty()) {
-            System.out.println("No entries found with given title.");
+        while (entriesNotFound) {
+            System.out.print("\nEnter entry's title: ");
+            title = input.next();
+            matches = myCollection.findEntriesByTitle(title);
+            entriesNotFound = matches.isEmpty();
+            if (entriesNotFound) {
+                System.out.println("No entries found with given title.");
+            }
         }
 
+        MusicEntry entry = selectEntry(matches);
 
-        // MusicEntry entry = selectEntry(matches);
+        System.out.print("Enter a score [0.0-5.0]: ");
+        double score = input.nextDouble();
+        System.out.print("Enter a brief review: ");
+        String review = input.nextLine();
+
+        entry.addReview(score, review);
     }
 
-    // private MusicEntry selectEntry( List<MusicEntry> matches) {
+    private void viewAllItems() {
+        if (myCollection.getMusicEntries().isEmpty()) {
+            System.out.println("Your collection is empty.");
+        } else {
+            System.out.println("\nYour Collection:");
+            for (MusicEntry item : myCollection.getMusicEntries()) {
+                System.out.println(item);
+            }
+        }
+    }
 
-    // }
+    private void viewSpecificItems() {
+        String title = "";
+        List<MusicEntry> matches = new ArrayList<>();
+        boolean entriesNotFound = true;
 
-    private void viewAllItems() {}
+        while (entriesNotFound) {
+            System.out.print("\nEnter entry's title: ");
+            title = input.next();
+            matches = myCollection.findEntriesByTitle(title);
+            entriesNotFound = matches.isEmpty();
+            if (entriesNotFound) {
+                System.out.println("No entries found with given title.");
+            }
+        }
+        
+        MusicEntry entry = selectEntry(matches);
+
+        System.out.println("\nDetails: ");
+        System.out.println("\t" + entry.getTitle() + " by " + entry.getArtist());
+        System.out.println("\tScore: " + entry.getScore());
+        System.out.println("\tReview: " + entry.getReview());
+
+        if (entry instanceof Album) {
+            displayAlbum(null);
+        }
+    }
+
+    private MusicEntry selectEntry( List<MusicEntry> matches) {
+        return null;
+    }
+
+    private void displayAlbum(Album album) {
+
+    }
 }
