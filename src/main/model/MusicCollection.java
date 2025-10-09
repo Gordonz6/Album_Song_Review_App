@@ -5,27 +5,34 @@ import java.util.List;
 
 // Represents a user's entire music entry collection.
 public class MusicCollection {
+    private List<MusicEntry> musicEntries;
 
     // EFFECTS: constructs an empty music entry collection
     public MusicCollection() {
-        // stub
+        musicEntries = new ArrayList<MusicEntry>();
     }
 
-    // EFFECTS: returns collection of music entries
+    // EFFECTS: returns music entries that are in the collection
     public List<MusicEntry> getMusicEntries() {
-        return null;
+        return new ArrayList<>(musicEntries);
     }
 
     // MODIFIES: this
     // EFFECTS: adds the given music entry to the collection
     public void addMusicEntry(MusicEntry musicEntry) {
-        // stub
+        musicEntries.add(musicEntry);
     }
 
     // EFFECTS: if collections contains any music entries with the 
     //          given title, returns said music entries, if not, 
-    //          returns null
+    //          returns empty list
     public List<MusicEntry> findEntriesByTitle(String title) {
-        return null;
+        List<MusicEntry> matches = new ArrayList<MusicEntry>();
+        for (MusicEntry entry : musicEntries) {
+            if (entry.getTitle().equals(title)) {
+                matches.add(entry);
+            }
+        }
+        return matches;
     }
 }
