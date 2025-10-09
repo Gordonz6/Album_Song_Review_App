@@ -22,9 +22,10 @@ public class MusicCollection {
         // stub
     }
 
-    // EFFECTS: if collections contains music entry with the given title,
-    //          returns said music entry, if not, returns null
-    public MusicEntry findEntryByName(String title) {
+    // EFFECTS: if collections contains any music entries with the 
+    //          given title, returns said music entries, if not, 
+    //          returns null
+    public List<MusicEntry> findEntriesByTitle(String title) {
         return null;
     }
 }
