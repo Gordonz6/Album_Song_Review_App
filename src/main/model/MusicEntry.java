@@ -2,10 +2,10 @@ package model;
 
 // Represents a general music entry with a title, artist, score, and review
 public abstract class MusicEntry {
-    private String title;
-    private String artist;
-    private double score;
-    private String review;
+    public String title;
+    protected String artist;
+    protected double score;
+    protected String review;
 
     // REQUIRES: title and artist has a non-zero length
     // EFFECTS: constructs a music entry with given title and artist,

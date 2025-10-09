@@ -14,6 +14,7 @@ public class Song extends MusicEntry {
     // EFFECTS: returns a string summary of this item
     @Override
     public String getDetails() {
-        return "";
+        String details = "Song: " + title + "\nArtist: " + artist + "\nScore: " + score + "\nReview: " + review;
+        return details;
     }
 }

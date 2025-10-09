@@ -32,6 +32,16 @@ public class Album extends MusicEntry {
     // EFFECTS: returns a string summary of this item
     @Override
     public String getDetails() {
-        return "";
+        String details = "Album: " + title + "\nArtist: " + artist + "\nScore: " + score + "\nReview: " + review;
+        if (songs.isEmpty()) {
+            return details;
+        } else {
+            details += "\nSongs:";
+            for (Song song : songs) {
+                details += "\n";
+                details += song.getDetails();
+            }
+            return details;
+        }
     }
 }
