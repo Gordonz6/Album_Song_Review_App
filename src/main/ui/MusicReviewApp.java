@@ -23,16 +23,16 @@ public class MusicReviewApp {
     // EFFECTS: processes user input
     private void runMusicReview() {
         boolean running = true;
-        int command;
+        String command;
 
         myCollection = new MusicCollection();
         input = new Scanner(System.in);
 
         while (running) {
             displayMenu();
-            command = input.nextInt();
+            command = input.nextLine();
 
-            if (command == 0) {
+            if (command.equals("0")) {
                 running = false;
             } else {
                 processCommand(command);
@@ -57,18 +57,18 @@ public class MusicReviewApp {
 
     // MODIFIES: this
     // EFFECTS: processes user command
-    private void processCommand(int command) {
-        if (command == 1) {
+    private void processCommand(String command) {
+        if (command.equals("1")) {
             addAlbum();
-        } else if (command == 2) {
+        } else if (command.equals("2")) {
             addSong();
-        } else if (command == 3) {
+        } else if (command.equals("3")) {
             addSongToAlbum();
-        } else if (command == 4) {
+        } else if (command.equals("4")) {
             addReviewAndScore();
-        } else if (command == 5) {
+        } else if (command.equals("5")) {
             viewAllItems();
-        } else if (command == 6) {
+        } else if (command.equals("6")) {
             viewItem();
         } else {
             System.out.println("Invalid command.");
@@ -161,7 +161,7 @@ public class MusicReviewApp {
     // EFFECTS: displays all entries in myCollection
     private void viewAllItems() {
         if (myCollection.getMusicEntries().isEmpty()) {
-            System.out.println("Your collection is empty.");
+            System.out.println("\nYour collection is empty.");
         } else {
             System.out.println("\nCollection: ");
             System.out.println("------------------------------");
