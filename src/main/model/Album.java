@@ -38,7 +38,7 @@ public class Album extends MusicEntry {
         } else {
             details += "\nSongs:";
             for (Song song : songs) {
-                details += "\n";
+                details += "\n ";
                 details += song.getDetails();
             }
             return details;
