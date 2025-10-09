@@ -1,13 +1,19 @@
 package model;
 
 // Represents a song entry with a title, artist, score, and review.
-public class Song extends MusicEntry{
+public class Song extends MusicEntry {
 
     // REQUIRES: title and artist has a non-zero length
     // EFFECTS: constructs a new song with given title and artist,
-    //          sets default score to 0 and review to "No review yet."
+    // sets default score to 0 and review to "No review yet."
     public Song(String title, String artist) {
         // stub
         super(title, artist);
+    }
+
+    // EFFECTS: returns a string summary of this item
+    @Override
+    public String getDetails() {
+        return "";
     }
 }

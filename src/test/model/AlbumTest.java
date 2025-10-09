@@ -20,7 +20,7 @@ public class AlbumTest {
     }
 
     @Test
-    void TestConstructor() {
+    void testConstructor() {
         assertEquals("Room On Fire", testAlbum.getTitle());
         assertEquals("The Strokes", testAlbum.getArtist());
         assertEquals(0.0, testAlbum.getScore());
@@ -47,7 +47,7 @@ public class AlbumTest {
     }
 
     @Test
-    void TestAddReview() {
+    void testAddReview() {
         testAlbum.addReview(4.0, "Great Album!");
         assertEquals(4.0, testAlbum.getScore());
         assertEquals("Great Album!", testAlbum.getReview());
@@ -58,7 +58,7 @@ public class AlbumTest {
     }
 
     @Test
-    void TestAddReviewBoundary() {
+    void testAddReviewBoundary() {
         testAlbum.addReview(0.1, ".");
         assertEquals(0.1, testAlbum.getScore());
         assertEquals(".", testAlbum.getReview());

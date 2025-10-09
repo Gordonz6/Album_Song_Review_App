@@ -51,11 +51,11 @@ public class MusicReviewApp {
     private void processCommand(String command) {
         if (command.equals("1")) {
             addMusicEntry();
-        } else if (command.equals("2")) {
-
-        } else if (command.equals("3")) {
+        // } else if (command.equals("2")) {
             
-        } else if (command.equals("4")) {
+        // } else if (command.equals("3")) {
+            
+        // } else if (command.equals("4")) {
             
         } else {
             System.out.println("Invalid command.");
@@ -154,7 +154,7 @@ public class MusicReviewApp {
         }
     }
 
-    private MusicEntry selectEntry( List<MusicEntry> matches) {
+    private MusicEntry selectEntry(List<MusicEntry> matches) {
         return null;
     }
 

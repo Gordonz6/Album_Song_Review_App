@@ -9,7 +9,7 @@ public abstract class MusicEntry {
 
     // REQUIRES: title and artist has a non-zero length
     // EFFECTS: constructs a music entry with given title and artist,
-    //          sets default score to 0.0 and review to "No review yet."
+    // sets default score to 0.0 and review to "No review yet."
     public MusicEntry(String title, String artist) {
         this.title = title;
         this.artist = artist;
@@ -20,7 +20,7 @@ public abstract class MusicEntry {
     // REQUIRES: review has a non-zero length
     // MODIFIES: this
     // EFFECTS: sets this music entry's score and review to the given
-    //          score and review
+    // score and review
     public void addReview(double score, String review) {
         this.score = score;
         this.review = review;
@@ -45,4 +45,7 @@ public abstract class MusicEntry {
     public String getReview() {
         return review; // stub
     }
+
+    // EFFECTS: returns a string summary of this item
+    public abstract String getDetails();
 }

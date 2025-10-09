@@ -14,7 +14,7 @@ public class SongTest {
     }
 
     @Test
-    void TestConstructor() {
+    void testConstructor() {
         assertEquals("Reptilia", testSong.getTitle());
         assertEquals("The Strokes", testSong.getArtist());
         assertEquals(0.0, testSong.getScore());
@@ -22,7 +22,7 @@ public class SongTest {
     }
 
     @Test
-    void TestAddReview() {
+    void testAddReview() {
         testSong.addReview(4.0, "Great Song!");
         assertEquals(4.0, testSong.getScore());
         assertEquals("Great Song!", testSong.getReview());
@@ -33,7 +33,7 @@ public class SongTest {
     }
 
     @Test
-    void TestAddReviewBoundary() {
+    void testAddReviewBoundary() {
         testSong.addReview(0.1, ".");
         assertEquals(0.1, testSong.getScore());
         assertEquals(".", testSong.getReview());
@@ -43,4 +43,5 @@ public class SongTest {
         assertEquals("-", testSong.getReview());
     }
 
+    
 }

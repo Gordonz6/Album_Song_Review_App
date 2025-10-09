@@ -26,7 +26,7 @@ public class MusicCollectionTest {
     }
 
     @Test
-    void TestConstructor() {
+    void testConstructor() {
         assertTrue(testCollection.getMusicEntries().isEmpty());
     }
 

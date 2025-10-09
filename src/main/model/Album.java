@@ -5,13 +5,13 @@ import java.util.ArrayList;
 
 // Represents an album entry with a title, artist, list of songs, score,
 // and review.
-public class Album extends MusicEntry{
+public class Album extends MusicEntry {
     private List<Song> songs;
 
     // REQUIRES: title and artist has a non-zero length
     // EFFECTS: constructs an empty album with given title and artist,
-    //          creates empty song list and sets default score to 0 and 
-    //          review to "No review yet."
+    // creates empty song list and sets default score to 0 and
+    // review to "No review yet."
     public Album(String title, String artist) {
         super(title, artist);
         songs = new ArrayList<Song>();
@@ -27,5 +27,11 @@ public class Album extends MusicEntry{
     // EFFECTS: returns the songs in album
     public List<Song> getSongs() {
         return songs;
+    }
+
+    // EFFECTS: returns a string summary of this item
+    @Override
+    public String getDetails() {
+        return "";
     }
 }
