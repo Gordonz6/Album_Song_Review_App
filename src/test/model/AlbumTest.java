@@ -48,23 +48,48 @@ public class AlbumTest {
 
     @Test
     void testAddReview() {
-        testAlbum.addReview(4.0, "Great Album!");
+        testAlbum.setReview(4.0, "Great Album!");
         assertEquals(4.0, testAlbum.getScore());
         assertEquals("Great Album!", testAlbum.getReview());
 
-        testAlbum.addReview(4.5, "It grew on me!");
+        testAlbum.setReview(4.5, "It grew on me!");
         assertEquals(4.5, testAlbum.getScore());
         assertEquals("It grew on me!", testAlbum.getReview());
     }
 
     @Test
     void testAddReviewBoundary() {
-        testAlbum.addReview(0.1, ".");
+        testAlbum.setReview(0.1, ".");
         assertEquals(0.1, testAlbum.getScore());
         assertEquals(".", testAlbum.getReview());
 
-        testAlbum.addReview(5.0, "-");
+        testAlbum.setReview(5.0, "-");
         assertEquals(5.0, testAlbum.getScore());
         assertEquals("-", testAlbum.getReview());
+    }
+
+    @Test
+    public void testGetDetailsNoSongs() {
+        testAlbum.setReview(4.0, "Great Album!");
+        String details = testAlbum.getDetails();
+        assertTrue(details.contains("Album: Room On Fire"));
+        assertTrue(details.contains("Artist: The Strokes"));
+        assertTrue(details.contains("Score: 4.0"));
+        assertTrue(details.contains("Review: Great Album!"));
+    }
+
+    @Test
+    public void testGetDetailsHasSongs() {
+        testAlbum.setReview(4.0, "Great Album!");
+        testAlbum.addSong(testSong1);
+        testAlbum.addSong(testSong2);
+        String details = testAlbum.getDetails();
+        assertTrue(details.contains("Album: Room On Fire"));
+        assertTrue(details.contains("Artist: The Strokes"));
+        assertTrue(details.contains("Score: 4.0"));
+        assertTrue(details.contains("Review: Great Album!"));
+        assertTrue(details.contains("Songs:"));
+        assertTrue(details.contains("Reptilia"));
+        assertTrue(details.contains("Automatic Stop"));
     }
 }

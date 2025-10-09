@@ -21,7 +21,7 @@ public abstract class MusicEntry {
     // MODIFIES: this
     // EFFECTS: sets this music entry's score and review to the given
     // score and review
-    public void addReview(double score, String review) {
+    public void setReview(double score, String review) {
         this.score = score;
         this.review = review;
     }

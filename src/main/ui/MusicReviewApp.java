@@ -113,7 +113,7 @@ public class MusicReviewApp {
         System.out.print("Enter a brief review: ");
         String review = input.nextLine();
 
-        entry.addReview(score, review);
+        entry.setReview(score, review);
     }
 
     private void viewAllItems() {
