@@ -82,7 +82,6 @@ public class MusicReviewApp {
 
         System.out.println("Enter album's title: ");
         String title = input.nextLine();
-        title = input.nextLine();
         System.out.println("Enter album's artist: ");
         String artist = input.nextLine();
         entry = new Album(title, artist);
@@ -97,7 +96,6 @@ public class MusicReviewApp {
 
         System.out.println("Enter song's title: ");
         String title = input.nextLine();
-        title = input.nextLine();
         System.out.println("Enter song's artist: ");
         String artist = input.nextLine();
         entry = new Song(title, artist);
@@ -110,7 +108,6 @@ public class MusicReviewApp {
     private void addSongToAlbum() {
         System.out.print("Album title: ");
         String albumTitle = input.nextLine();
-        albumTitle = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(albumTitle);
 
         Album targetAlbum = null;
@@ -139,7 +136,6 @@ public class MusicReviewApp {
     private void addReviewAndScore() {
         System.out.print("Entry title: ");
         String title = input.nextLine();
-        title = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
         if (matches.isEmpty()) {
             System.out.println("No entries found.");
@@ -147,13 +143,12 @@ public class MusicReviewApp {
         }
 
         System.out.println("Found " + matches.size() + " matching item(s).");
-        MusicEntry entry = matches.get(0); // Placeholder Solution, too sleepy
+        MusicEntry entry = matches.get(0);
 
         System.out.print("Enter entry's score: ");
-        double score = input.nextDouble();
+        double score = Double.parseDouble(input.nextLine());
         System.out.print("Enter entry's review: ");
         String review = input.nextLine();
-        review = input.nextLine();
         entry.setReview(score, review);
         System.out.println("\nReview added!");
     }
@@ -168,15 +163,14 @@ public class MusicReviewApp {
             for (MusicEntry entry : myCollection.getMusicEntries()) {
                 System.out.println(entry.getDetails());
                 System.out.println("------------------------------");
-            }   
+            }
         }
     }
 
-    // EFFECTS: display spe
+    // EFFECTS: display selected music entry in myCollection if found
     private void viewItem() {
         System.out.print("Enter entry's title: ");
         String title = input.nextLine();
-        title = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
 
         if (matches.isEmpty()) {

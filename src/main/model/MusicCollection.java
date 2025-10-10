@@ -23,9 +23,9 @@ public class MusicCollection {
         musicEntries.add(musicEntry);
     }
 
-    // EFFECTS: if collections contains any music entries with the 
-    //          given title, returns said music entries, if not, 
-    //          returns empty list
+    // EFFECTS: if collections contains any music entries with the
+    // given title, returns said music entries, if not,
+    // returns empty list
     public List<MusicEntry> findEntriesByTitle(String title) {
         List<MusicEntry> matches = new ArrayList<MusicEntry>();
         for (MusicEntry entry : musicEntries) {
