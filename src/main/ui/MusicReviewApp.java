@@ -46,13 +46,13 @@ public class MusicReviewApp {
     // EFFECTS: displays menu of commands to users
     private void displayMenu() {
         System.out.println("\nSelect Command:");
-        System.out.println("1. Add Album");
-        System.out.println("2. Add Song");
-        System.out.println("3. Add Song to Album");
-        System.out.println("4. Add Review");
-        System.out.println("5. View All Items");
-        System.out.println("6. View Item Details");
-        System.out.println("0. Quit");
+        System.out.println("\t1. Add Album");
+        System.out.println("\t2. Add Song");
+        System.out.println("\t3. Add Song to Album");
+        System.out.println("\t4. Add Review");
+        System.out.println("\t5. View All Items");
+        System.out.println("\t6. View Item Details");
+        System.out.println("\t0. Quit");
     }
 
     // MODIFIES: this
@@ -80,9 +80,9 @@ public class MusicReviewApp {
     private void addAlbum() {
         MusicEntry entry;
 
-        System.out.println("Enter album's title: ");
+        System.out.print("\nEnter album's title: ");
         String title = input.nextLine();
-        System.out.println("Enter album's artist: ");
+        System.out.print("Enter album's artist: ");
         String artist = input.nextLine();
         entry = new Album(title, artist);
         myCollection.addMusicEntry(entry);
@@ -94,9 +94,9 @@ public class MusicReviewApp {
     private void addSong() {
         MusicEntry entry;
 
-        System.out.println("Enter song's title: ");
+        System.out.print("\nEnter song's title: ");
         String title = input.nextLine();
-        System.out.println("Enter song's artist: ");
+        System.out.print("Enter song's artist: ");
         String artist = input.nextLine();
         entry = new Song(title, artist);
         myCollection.addMusicEntry(entry);
@@ -169,14 +169,14 @@ public class MusicReviewApp {
 
     // EFFECTS: display selected music entry in myCollection if found
     private void viewItem() {
-        System.out.print("Enter entry's title: ");
+        System.out.print("\nEnter entry's title: ");
         String title = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
 
         if (matches.isEmpty()) {
             System.out.println("\nNo entries found with given title.");
         } else {
-            System.out.println("------------------------------");
+            System.out.println("\n------------------------------");
             for (MusicEntry entry : matches) {
                 System.out.println(entry.getDetails());
                 System.out.println("------------------------------");

@@ -24,6 +24,8 @@ I enjoy listening to music and in particular I am trying to get into and enjoy a
 - As a user, I want to be able to add a score and review to an album or song.
 - As a user, I want to be able to view all albums or songs in my collection.
 - As a user, I want to be able to view an album or song along with its score and review.
+- As a user, I want to able to save my music collection to file if I want to.
+- As a user, I want to able to load my music collection from file if I want to.
 
 
 An example of text with **bold** and *italic* fonts.  
