@@ -17,7 +17,7 @@ public abstract class MusicEntry {
         this.review = "No review yet.";
     }
 
-    // REQUIRES: review has a non-zero length
+    // REQUIRES: score is [0.0, 5.0], review has a non-zero length
     // MODIFIES: this
     // EFFECTS: sets this music entry's score and review to the given
     // score and review

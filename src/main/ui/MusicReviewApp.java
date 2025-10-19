@@ -49,7 +49,7 @@ public class MusicReviewApp {
         System.out.println("\t1. Add Album");
         System.out.println("\t2. Add Song");
         System.out.println("\t3. Add Song to Album");
-        System.out.println("\t4. Add Review");
+        System.out.println("\t4. Add/Edit Review");
         System.out.println("\t5. View All Items");
         System.out.println("\t6. View Item Details");
         System.out.println("\t0. Quit");
@@ -101,12 +101,18 @@ public class MusicReviewApp {
         entry = new Song(title, artist);
         myCollection.addMusicEntry(entry);
         System.out.println("\nAdded Song: " + title + " by " + artist);
+
+        // System.out.print("\nSelect Command:");
+        // System.out.print("\t1. Add Reivew");
+        // System.out.print("\t2. Return to Menu (Any Other Button)");
+        // String command = input.nextLine();
+        // if (command.equals("1")) {}
     }
 
     // MODIFIES: this
     // EFFECTS: adds new song entry to user selected album entry in myCollection
     private void addSongToAlbum() {
-        System.out.print("Album title: ");
+        System.out.print("\nAlbum title: ");
         String albumTitle = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(albumTitle);
 
@@ -125,16 +131,15 @@ public class MusicReviewApp {
 
         System.out.print("Enter song's title: ");
         String title = input.nextLine();
-        System.out.print("Enter song's artist: ");
-        String artist = input.nextLine();
-        targetAlbum.addSong(new Song(title, artist));
-        System.out.println("\nAdded " + title + " to " + targetAlbum.getTitle());
+        targetAlbum.addSong(new Song(title, targetAlbum.getArtist()));
+        System.out.println("\nAdded " + title + " to " + targetAlbum.getTitle() + " by " + targetAlbum.getArtist());
     }
 
     // MODIFIES: this
-    // EFFECTS: adds review and score to user selected entry in myCollection
+    // EFFECTS: adds review and score to user selected entry if in collection,
+    //          does nothing if entry not found
     private void addReviewAndScore() {
-        System.out.print("Entry title: ");
+        System.out.print("\nEntry title: ");
         String title = input.nextLine();
         List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
         if (matches.isEmpty()) {
@@ -145,7 +150,7 @@ public class MusicReviewApp {
         System.out.println("Found " + matches.size() + " matching item(s).");
         MusicEntry entry = matches.get(0);
 
-        System.out.print("Enter entry's score: ");
+        System.out.print("Enter entry's score [0.0-5.0]: ");
         double score = Double.parseDouble(input.nextLine());
         System.out.print("Enter entry's review: ");
         String review = input.nextLine();
