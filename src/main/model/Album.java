@@ -1,11 +1,16 @@
 package model;
 
 import java.util.List;
+
+import org.json.JSONObject;
+
+import persistance.Writable;
+
 import java.util.ArrayList;
 
 // Represents an album entry with a title, artist, list of songs, score,
 // and review.
-public class Album extends MusicEntry {
+public class Album extends MusicEntry implements Writable {
     private List<Song> songs;
 
     // REQUIRES: title and artist has a non-zero length
@@ -43,5 +48,11 @@ public class Album extends MusicEntry {
             }
             return details;
         }
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 }

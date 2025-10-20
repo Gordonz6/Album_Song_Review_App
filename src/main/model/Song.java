@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistance.Writable;
+
 // Represents a song entry with a title, artist, score, and review.
-public class Song extends MusicEntry {
+public class Song extends MusicEntry  implements Writable {
 
     // REQUIRES: title and artist has a non-zero length
     // EFFECTS: constructs a new song with given title and artist,
@@ -16,5 +20,11 @@ public class Song extends MusicEntry {
     public String getDetails() {
         String details = "Song: " + title + "\nArtist: " + artist + "\nScore: " + score + "\nReview: " + review;
         return details;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
     }
 }

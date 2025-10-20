@@ -4,12 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.Album;
 import model.MusicCollection;
 import model.MusicEntry;
 import model.Song;
 
 // Music review application
+@ExcludeFromJacocoGeneratedReport
 public class MusicReviewApp {
     private MusicCollection myCollection;
     private Scanner input;
