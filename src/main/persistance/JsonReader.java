@@ -27,19 +27,19 @@ public class JsonReader {
     }
 
     // EFFECTS: parses music collection from JSON object and returns it
-    private MusicCollection parseWorkRoom(JSONObject jsonObject) {
+    private MusicCollection parseMusicCollection(JSONObject jsonObject) {
         return null; // stub
     }
 
     // MODIFIES: mc
     // EFFECTS: parses thingies from JSON object and adds them to music collection
-    private void addThingies(MusicCollection mc, JSONObject jsonObject) {
+    private void addMusicEntries(MusicCollection mc, JSONObject jsonObject) {
         // stub
     }
 
     // MODIFIES: mc
     // EFFECTS: parses thingy from JSON object and adds it to music collection
-    private void addThingy(MusicCollection mc, JSONObject jsonObject) {
+    private void addMusicEntry(MusicCollection mc, JSONObject jsonObject) {
         // stub
     }
 }

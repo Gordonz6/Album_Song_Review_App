@@ -41,7 +41,7 @@ public class Album extends MusicEntry implements Writable {
         if (songs.isEmpty()) {
             return details;
         } else {
-            details += "\nSongs:";
+            details += "\nTracklist:";
             for (Song song : songs) {
                 details += "\n ";
                 details += song.getTitle();

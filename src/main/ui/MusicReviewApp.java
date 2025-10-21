@@ -1,6 +1,5 @@
 package ui;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -13,7 +12,8 @@ import model.Song;
 // Music review application
 @ExcludeFromJacocoGeneratedReport
 public class MusicReviewApp {
-    private MusicCollection myCollection;
+    private MusicCollection songCollection;
+    private MusicCollection albumCollection;
     private Scanner input;
 
     // EFFECTS: runs the music review application
@@ -22,17 +22,16 @@ public class MusicReviewApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: processes user input
+    // EFFECTS: main loop that manages menus
     private void runMusicReview() {
-        boolean running = true;
-        String command;
-
-        myCollection = new MusicCollection();
+        songCollection = new MusicCollection();
+        albumCollection = new MusicCollection();
         input = new Scanner(System.in);
 
+        boolean running = true;
         while (running) {
             displayMenu();
-            command = input.nextLine();
+            String command = input.nextLine();
 
             if (command.equals("0")) {
                 running = false;
@@ -47,146 +46,236 @@ public class MusicReviewApp {
 
     // EFFECTS: displays menu of commands to users
     private void displayMenu() {
-        System.out.println("\nSelect Command:");
-        System.out.println("\t1. Add Album");
-        System.out.println("\t2. Add Song");
-        System.out.println("\t3. Add Song to Album");
-        System.out.println("\t4. Add/Edit Review");
-        System.out.println("\t5. View All Items");
-        System.out.println("\t6. View Item Details");
+        System.out.println("\nMusic Review App");
+        System.out.println("\t1. Manage Songs");
+        System.out.println("\t2. Manage Albums");
+        System.out.println("\t3. Search / View All");
+        System.out.println("\t4. Save Collection");
+        System.out.println("\t5. Load Collection");
         System.out.println("\t0. Quit");
+        System.out.print("Choose a command: ");
     }
 
     // MODIFIES: this
     // EFFECTS: processes user command
     private void processCommand(String command) {
         if (command.equals("1")) {
-            addAlbum();
+            manageSongs();
         } else if (command.equals("2")) {
-            addSong();
+            manageAlbums();
         } else if (command.equals("3")) {
-            addSongToAlbum();
+            viewSearchMenu();
         } else if (command.equals("4")) {
-            addReviewAndScore();
+            
         } else if (command.equals("5")) {
-            viewAllItems();
-        } else if (command.equals("6")) {
-            viewItem();
+            
         } else {
             System.out.println("Invalid command.");
         }
     }
 
-    // MODIFIES: this
-    // EFFECTS: adds new album entry to myCollection
-    private void addAlbum() {
-        MusicEntry entry;
+    // EFFECTS: displays and processes song related commands
+     private void manageSongs() {
+        boolean inMenu = true;
+        while (inMenu) {
+            System.out.println("\nSong Menu");
+            System.out.println("1. Add Song");
+            System.out.println("2. View All Songs");
+            System.out.println("3. Edit Song Score / Review");
+            System.out.println("4. Search Songs by Title");
+            System.out.println("0. Back to Main Menu");
+            System.out.print("Choose a command: ");
 
-        System.out.print("\nEnter album's title: ");
-        String title = input.nextLine();
-        System.out.print("Enter album's artist: ");
-        String artist = input.nextLine();
-        entry = new Album(title, artist);
-        myCollection.addMusicEntry(entry);
-        System.out.println("\nAdded Album: " + title + " by " + artist);
+            String command = input.nextLine();
+            if (command.equals("0")) {
+                inMenu = false;
+            } else if (command.equals("1")) {
+                addSong();
+            } else if (command.equals("2")) {
+                viewAll(songCollection, "Songs");
+            } else if (command.equals("3")) {
+                addReview(songCollection);
+            } else if (command.equals("4")) {
+                searchByTitle(songCollection);
+            } else {
+                System.out.println("Invalid command");
+            }
+        }
+    }
+
+    // EFFECTS: displays and processes album related commands
+    private void manageAlbums() {
+        boolean inMenu = true;
+        while (inMenu) {
+            System.out.println("\nAlbum Menu");
+            System.out.println("1. Add Album");
+            System.out.println("2. Add Song to Album");
+            System.out.println("3. View All Albums");
+            System.out.println("4. Edit Album Score / Review");
+            System.out.println("5. Search Albums by Title");
+            System.out.println("0. Back to Main Menu");
+            System.out.print("Choose an option: ");
+
+            String command = input.nextLine();
+            if (command.equals("0")) {
+                inMenu = false;
+            } else if (command.equals("1")) {
+                addAlbum();
+            } else if (command.equals("2")) {
+                addSongToAlbum();
+            } else if (command.equals("3")) {
+                viewAll(albumCollection, "Albums");
+            } else if (command.equals("4")) {
+                addReview(albumCollection);
+            } else if (command.equals("5")) {
+                searchByTitle(albumCollection);
+            } else {
+                System.out.println("Invalid command");
+            }
+        }
+    }
+
+    // EFFECTS: displays and processes commands to view individual entry
+    //          or collections
+    private void viewSearchMenu() {
+        boolean inMenu = true;
+        while (inMenu) {
+            System.out.println("\nView / Search Menu");
+            System.out.println("1. View All Items (Songs + Albums)");
+            System.out.println("2. Search All by Title");
+            System.out.println("0. Back to Main Menu");
+            System.out.print("Choose an option: ");
+
+            
+            String command = input.nextLine();
+            if (command.equals("0")) {
+                inMenu = false;
+            } else if (command.equals("1")) {
+                viewAllCombined();
+            } else if (command.equals("2")) {
+                searchAll();
+            } else {
+                System.out.println("Invalid command");
+            }
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: adds new song entry to myCollection
     private void addSong() {
-        MusicEntry entry;
-
         System.out.print("\nEnter song's title: ");
         String title = input.nextLine();
         System.out.print("Enter song's artist: ");
         String artist = input.nextLine();
-        entry = new Song(title, artist);
-        myCollection.addMusicEntry(entry);
+        songCollection.addMusicEntry(new Song(title, artist));
         System.out.println("\nAdded Song: " + title + " by " + artist);
+    }
 
-        // System.out.print("\nSelect Command:");
-        // System.out.print("\t1. Add Reivew");
-        // System.out.print("\t2. Return to Menu (Any Other Button)");
-        // String command = input.nextLine();
-        // if (command.equals("1")) {}
+    // MODIFIES: this
+    // EFFECTS: adds new album entry to myCollection
+    private void addAlbum() {
+        System.out.print("\nEnter album's title: ");
+        String title = input.nextLine();
+        System.out.print("Enter album's artist: ");
+        String artist = input.nextLine();
+        albumCollection.addMusicEntry(new Album(title, artist));
+        System.out.println("\nAdded Album: " + title + " by " + artist);
     }
 
     // MODIFIES: this
     // EFFECTS: adds new song entry to user selected album entry in myCollection
     private void addSongToAlbum() {
-        System.out.print("\nAlbum title: ");
+        System.out.print("\nEnter Album title: ");
         String albumTitle = input.nextLine();
-        List<MusicEntry> matches = myCollection.findEntriesByTitle(albumTitle);
+        List<MusicEntry> matches = albumCollection.findEntriesByTitle(albumTitle);
 
-        Album targetAlbum = null;
-        for (MusicEntry entry : matches) {
-            if (entry instanceof Album) {
-                targetAlbum = (Album) entry;
-                break;
-            }
-        }
-
-        if (targetAlbum == null) {
-            System.out.println("\nAlbum not found. ");
+        if (matches.isEmpty()) {
+            System.out.println("Album not found.");
             return;
         }
 
+        Album album = (Album) matches.get(0);
         System.out.print("Enter song's title: ");
         String title = input.nextLine();
-        targetAlbum.addSong(new Song(title, targetAlbum.getArtist()));
-        System.out.println("\nAdded " + title + " to " + targetAlbum.getTitle() + " by " + targetAlbum.getArtist());
+        album.addSong(new Song(title, album.getArtist()));
+
+        System.out.println("Added " + title + " to " + album.getTitle() + " by " + album.getArtist());
     }
 
     // MODIFIES: this
-    // EFFECTS: adds review and score to user selected entry if in collection,
+    // EFFECTS: adds review and score to user selected entry if in given collection,
     //          does nothing if entry not found
-    private void addReviewAndScore() {
+    private void addReview(MusicCollection collection) {
         System.out.print("\nEntry title: ");
         String title = input.nextLine();
-        List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
+        List<MusicEntry> matches = collection.findEntriesByTitle(title);
+
         if (matches.isEmpty()) {
-            System.out.println("No entries found.");
+            System.out.println("No matching entries found.");
             return;
         }
 
         System.out.println("Found " + matches.size() + " matching item(s).");
         MusicEntry entry = matches.get(0);
-
         System.out.print("Enter entry's score [0.0-5.0]: ");
         double score = Double.parseDouble(input.nextLine());
         System.out.print("Enter entry's review: ");
         String review = input.nextLine();
         entry.setReview(score, review);
-        System.out.println("\nReview added!");
+        System.out.println("\nReview added for " + entry.getTitle());
+        
     }
 
-    // EFFECTS: displays all entries in myCollection
-    private void viewAllItems() {
-        if (myCollection.getMusicEntries().isEmpty()) {
-            System.out.println("\nYour collection is empty.");
+    // EFFECTS: displays all entries in given collection
+    private void viewAll(MusicCollection collection, String label) {
+        List<MusicEntry> entries = collection.getMusicEntries();
+        if (entries.isEmpty()) {
+            System.out.println("\n(No " + label.toLowerCase() + " in collection.)");
         } else {
-            System.out.println("\nCollection: ");
-            System.out.println("------------------------------");
-            for (MusicEntry entry : myCollection.getMusicEntries()) {
+            System.out.println("\n" + label + " in Collection");
+            System.out.println("-----------------------------");
+            for (MusicEntry entry : entries) {
                 System.out.println(entry.getDetails());
-                System.out.println("------------------------------");
+                System.out.println("-----------------------------");
             }
         }
     }
 
-    // EFFECTS: display selected music entry in myCollection if found
-    private void viewItem() {
+    // EFFECTS: displays all song and album entries in collection
+    private void viewAllCombined() {
+        System.out.println("\n------ Full Collection ------");
+        System.out.println("-----------------------------");
+        viewAll(songCollection, "Songs");
+        viewAll(albumCollection, "Albums");
+    }
+
+    // EFFECTS: searches for songa and albuma
+    private void searchAll() {
         System.out.print("\nEnter entry's title: ");
         String title = input.nextLine();
-        List<MusicEntry> matches = myCollection.findEntriesByTitle(title);
+        System.out.println("\n----------- Songs -----------");
+        searchByTitleInCollection(songCollection, title);
+        System.out.println("\n----------- Albums ----------");
+        searchByTitleInCollection(albumCollection, title);
+    }
 
+    // EFFECTS: searches given collection
+    private void searchByTitle(MusicCollection collection) {
+        System.out.print("\nEnter title: ");
+        String title = input.nextLine();
+        System.out.println("\n-----------------------------");
+        searchByTitleInCollection(collection, title);
+    }
+
+    // EFFECTS: searches given collection for entries with given title
+    private void searchByTitleInCollection(MusicCollection collection, String title) {
+        List<MusicEntry> matches = collection.findEntriesByTitle(title);
         if (matches.isEmpty()) {
-            System.out.println("\nNo entries found with given title.");
+            System.out.println("Entry not found");
         } else {
-            System.out.println("\n------------------------------");
             for (MusicEntry entry : matches) {
                 System.out.println(entry.getDetails());
-                System.out.println("------------------------------");
+                System.out.println("-----------------------------");
             }
         }
     }
