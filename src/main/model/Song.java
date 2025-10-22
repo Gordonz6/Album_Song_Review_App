@@ -2,7 +2,10 @@ package model;
 
 import org.json.JSONObject;
 
-import persistance.Writable;
+import persistence.Writable;
+
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
 // Represents a song entry with a title, artist, score, and review.
 public class Song extends MusicEntry  implements Writable {

@@ -1,8 +1,11 @@
-package persistance;
+package persistence;
 import model.MusicCollection;
 import org.json.JSONObject;
 
 import java.io.*;
+
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
 // Represents a writer that writes JSON representation of music collection to file
 public class JsonWriter {
@@ -37,3 +40,5 @@ public class JsonWriter {
         // stub
     }
 }
+
+

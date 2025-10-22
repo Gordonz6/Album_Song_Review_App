@@ -4,9 +4,12 @@ import java.util.List;
 
 import org.json.JSONObject;
 
-import persistance.Writable;
+import persistence.Writable;
 
 import java.util.ArrayList;
+
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
 // Represents an album entry with a title, artist, list of songs, score,
 // and review.

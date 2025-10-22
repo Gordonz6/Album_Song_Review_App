@@ -1,4 +1,4 @@
-package persistance;
+package persistence;
 import model.MusicCollection;
 import model.Album;
 import model.Song;
@@ -6,6 +6,9 @@ import model.Song;
 import java.io.IOException;
 
 import org.json.*;
+
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
 // Represents a reader that reads music collection from JSON data stored in file
 public class JsonReader {
