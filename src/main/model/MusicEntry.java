@@ -1,7 +1,9 @@
 package model;
 
+import persistence.Writable;
+
 // Represents a general music entry with a title, artist, score, and review
-public abstract class MusicEntry {
+public abstract class MusicEntry implements Writable {
     protected String title;
     protected String artist;
     protected double score;
@@ -48,4 +50,6 @@ public abstract class MusicEntry {
 
     // EFFECTS: returns a string summary of this item
     public abstract String getDetails();
+
+    
 }

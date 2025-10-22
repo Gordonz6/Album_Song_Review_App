@@ -27,7 +27,12 @@ public class Song extends MusicEntry  implements Writable {
 
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject json = new JSONObject();
+        json.put("type", "song");
+        json.put("title", title);
+        json.put("artist", artist);
+        json.put("score", score);
+        json.put("review", review);
+        return json;
     }
 }

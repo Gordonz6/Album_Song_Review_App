@@ -9,12 +9,23 @@ import model.MusicCollection;
 import model.MusicEntry;
 import model.Song;
 
+import persistence.JsonReader;
+import persistence.JsonWriter;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
 // Music review application
 @ExcludeFromJacocoGeneratedReport
 public class MusicReviewApp {
     private MusicCollection songCollection;
     private MusicCollection albumCollection;
     private Scanner input;
+    private static final String SONGS_STORE = "./data/songs.json";
+    private static final String ALBUMS_STORE = "./data/albums.json";
+    private JsonWriter songWriter;
+    private JsonReader songReader;
+    private JsonWriter albumWriter;
+    private JsonReader albumReader;
 
     // EFFECTS: runs the music review application
     public MusicReviewApp() {
@@ -26,7 +37,14 @@ public class MusicReviewApp {
     private void runMusicReview() {
         songCollection = new MusicCollection();
         albumCollection = new MusicCollection();
+        songCollection = new MusicCollection();
+        albumCollection = new MusicCollection();
+        songWriter = new JsonWriter(SONGS_STORE);
+        songReader = new JsonReader(SONGS_STORE);
+        albumWriter = new JsonWriter(ALBUMS_STORE);
+        albumReader = new JsonReader(ALBUMS_STORE);
         input = new Scanner(System.in);
+
 
         boolean running = true;
         while (running) {
@@ -66,9 +84,9 @@ public class MusicReviewApp {
         } else if (command.equals("3")) {
             viewSearchMenu();
         } else if (command.equals("4")) {
-            
+            saveCollections();
         } else if (command.equals("5")) {
-            
+            loadCollections();
         } else {
             System.out.println("Invalid command.");
         }
@@ -277,6 +295,35 @@ public class MusicReviewApp {
                 System.out.println(entry.getDetails());
                 System.out.println("-----------------------------");
             }
+        }
+    }
+
+    // EFFECTS: saves both song and album collections to files
+    private void saveCollections() {
+        try {
+            songWriter.open();
+            songWriter.write(songCollection);
+            songWriter.close();
+
+            albumWriter.open();
+            albumWriter.write(albumCollection);
+            albumWriter.close();
+
+            System.out.println("Collections successfully saved to " + SONGS_STORE + " and " + ALBUMS_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write collections to files: " + SONGS_STORE + " and/or " + ALBUMS_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads both song and album collections from files
+    private void loadCollections() {
+        try {
+            songCollection = songReader.read();
+            albumCollection = albumReader.read();
+            System.out.println("Collections successfully loaded from " + SONGS_STORE + " and " + ALBUMS_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read collections from files: " + SONGS_STORE + " and/or " + ALBUMS_STORE);
         }
     }
 }

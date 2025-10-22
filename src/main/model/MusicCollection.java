@@ -3,8 +3,13 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents a user's entire music entry collection.
-public class MusicCollection {
+public class MusicCollection implements Writable {
     private List<MusicEntry> musicEntries;
 
     // EFFECTS: constructs an empty music entry collection
@@ -34,5 +39,18 @@ public class MusicCollection {
             }
         }
         return matches;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+
+        for (MusicEntry entry : musicEntries) {
+            jsonArray.put(entry.toJson());
+        }
+
+        json.put("musicEntries", jsonArray);
+        return json;
     }
 }

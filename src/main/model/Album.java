@@ -2,6 +2,7 @@ package model;
 
 import java.util.List;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -55,7 +56,19 @@ public class Album extends MusicEntry implements Writable {
 
     @Override
     public JSONObject toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+        JSONObject json = new JSONObject();
+        json.put("type", "album");
+        json.put("title", title);
+        json.put("artist", artist);
+        json.put("score", score);
+        json.put("review", review);
+
+        JSONArray jsonSongs = new JSONArray();
+        for (Song s : songs) {
+            jsonSongs.put(s.toJson());
+        }
+        json.put("songs", jsonSongs);
+
+        return json;
     }
 }

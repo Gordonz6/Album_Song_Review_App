@@ -1,0 +1,14 @@
+{"musicEntries": [{
+    "score": 5,
+    "artist": "Frank Ocean",
+    "review": "Chill",
+    "songs": [{
+        "score": 0,
+        "artist": "Frank Ocean",
+        "review": "No review yet.",
+        "type": "song",
+        "title": "White Ferrari"
+    }],
+    "type": "album",
+    "title": "Blonde"
+}]}
