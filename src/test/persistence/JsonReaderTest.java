@@ -1,9 +1,11 @@
-package model;
+package persistence;
 
-import persistence.*;
 import org.junit.jupiter.api.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.Album;
+import model.MusicCollection;
+import model.Song;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -15,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
 @ExcludeFromJacocoGeneratedReport
-public class JsonReaderTest extends JsonTest{
+public class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderNonExistentFile() {
@@ -28,7 +30,7 @@ public class JsonReaderTest extends JsonTest{
         }
     }
 
-        @Test
+    @Test
     void testReaderEmptyMusicCollection() {
         JsonReader reader = new JsonReader("./data/testWriterEmptyMusicCollection.json");
         try {

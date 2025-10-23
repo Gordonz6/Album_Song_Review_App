@@ -93,7 +93,8 @@ public class MusicReviewApp {
     }
 
     // EFFECTS: displays and processes song related commands
-     private void manageSongs() {
+    @SuppressWarnings("methodlength")
+    private void manageSongs() {
         boolean inMenu = true;
         while (inMenu) {
             System.out.println("\nSong Menu");
@@ -122,6 +123,7 @@ public class MusicReviewApp {
     }
 
     // EFFECTS: displays and processes album related commands
+    @SuppressWarnings("methodlength")
     private void manageAlbums() {
         boolean inMenu = true;
         while (inMenu) {
@@ -290,6 +292,7 @@ public class MusicReviewApp {
         List<MusicEntry> matches = collection.findEntriesByTitle(title);
         if (matches.isEmpty()) {
             System.out.println("Entry not found");
+            System.out.println("-----------------------------");
         } else {
             for (MusicEntry entry : matches) {
                 System.out.println(entry.getDetails());

@@ -1,10 +1,12 @@
-package model;
+package persistence;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.Album;
+import model.Song;
 
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo

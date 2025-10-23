@@ -1,4 +1,5 @@
 package persistence;
+
 import model.MusicCollection;
 import model.Album;
 import model.Song;
@@ -62,7 +63,7 @@ public class JsonReader {
     // MODIFIES: mc
     // EFFECTS: parses thingy from JSON object and adds it to music collection
     private void addMusicEntry(MusicCollection mc, JSONObject jsonObject) {
-        String type = jsonObject.getString("type"); // assuming you include "type": "song" or "album" in toJson()
+        String type = jsonObject.getString("type"); 
 
         String title = jsonObject.getString("title");
         String artist = jsonObject.getString("artist");
@@ -70,7 +71,7 @@ public class JsonReader {
         String review = jsonObject.getString("review");
 
         if (type.equals("song")) {
-            Song song = new Song(title, artist) ;
+            Song song = new Song(title, artist);
             song.setReview(score, review);
             mc.addMusicEntry(song);
         } else {
@@ -79,7 +80,7 @@ public class JsonReader {
             JSONArray songsArray = jsonObject.getJSONArray("songs");
             for (Object songObj : songsArray) {
                 JSONObject songJson = (JSONObject) songObj;
-                Song song = new Song( songJson.getString("title"), songJson.getString("artist"));
+                Song song = new Song(songJson.getString("title"), songJson.getString("artist"));
                 song.setReview(songJson.getInt("score"), songJson.getString("review"));
                 album.addSong(song);
             }

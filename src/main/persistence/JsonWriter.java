@@ -1,4 +1,5 @@
 package persistence;
+
 import model.MusicCollection;
 import org.json.JSONObject;
 

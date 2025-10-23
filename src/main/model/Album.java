@@ -5,8 +5,6 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.Writable;
-
 import java.util.ArrayList;
 
 // Referenced from the JsonSerialization Demo
@@ -14,7 +12,7 @@ import java.util.ArrayList;
 
 // Represents an album entry with a title, artist, list of songs, score,
 // and review.
-public class Album extends MusicEntry implements Writable {
+public class Album extends MusicEntry {
     private List<Song> songs;
 
     // REQUIRES: title and artist has a non-zero length

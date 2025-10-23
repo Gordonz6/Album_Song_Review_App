@@ -1,7 +1,23 @@
-{"musicEntries": [{
-    "score": 4,
-    "artist": "Coldplay",
-    "review": "Nostalgia, sleepy time",
-    "type": "song",
-    "title": "Yellow"
-}]}
+{"musicEntries": [
+    {
+        "score": 4.8,
+        "artist": "Oasis",
+        "review": "Amazing build up and great solos.",
+        "type": "song",
+        "title": "Champagne Supernova"
+    },
+    {
+        "score": 3.9,
+        "artist": "Kasabian",
+        "review": "Great verse but chorus is underwhelming.",
+        "type": "song",
+        "title": "LSF"
+    },
+    {
+        "score": 4,
+        "artist": "10cc",
+        "review": "Super chill but the little interlude is annoying.",
+        "type": "song",
+        "title": "I'm Not In Love"
+    }
+]}

@@ -34,14 +34,15 @@ public class MusicCollection implements Writable {
     public List<MusicEntry> findEntriesByTitle(String title) {
         List<MusicEntry> matches = new ArrayList<MusicEntry>();
         for (MusicEntry entry : musicEntries) {
-            if (entry.getTitle().equals(title)) {
+            if (entry.getTitle().equalsIgnoreCase(title)) {
                 matches.add(entry);
             }
         }
         return matches;
     }
-
+    
     @Override
+    
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         JSONArray jsonArray = new JSONArray();

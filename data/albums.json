@@ -1,14 +1,39 @@
-{"musicEntries": [{
-    "score": 5,
-    "artist": "Frank Ocean",
-    "review": "Chill",
-    "songs": [{
-        "score": 0,
-        "artist": "Frank Ocean",
-        "review": "No review yet.",
-        "type": "song",
-        "title": "White Ferrari"
-    }],
-    "type": "album",
-    "title": "Blonde"
-}]}
+{"musicEntries": [
+    {
+        "score": 4.5,
+        "artist": "Pink Floyd",
+        "review": "Great album with great moments.",
+        "songs": [{
+            "score": 0,
+            "artist": "Pink Floyd",
+            "review": "No review yet.",
+            "type": "song",
+            "title": "Time"
+        }],
+        "type": "album",
+        "title": "Dark Side Of The Moon"
+    },
+    {
+        "score": 4.8,
+        "artist": "Kanye West",
+        "review": "A lot of replayability and very energetic.",
+        "songs": [
+            {
+                "score": 0,
+                "artist": "Kanye West",
+                "review": "No review yet.",
+                "type": "song",
+                "title": "Good Morning"
+            },
+            {
+                "score": 0,
+                "artist": "Kanye West",
+                "review": "No review yet.",
+                "type": "song",
+                "title": "Stronger"
+            }
+        ],
+        "type": "album",
+        "title": "Graduation"
+    }
+]}

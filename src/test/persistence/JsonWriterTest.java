@@ -1,9 +1,11 @@
-package model;
+package persistence;
 
-import persistence.*;
 import org.junit.jupiter.api.Test;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.Album;
+import model.MusicCollection;
+import model.Song;
 
 import java.io.IOException;
 import java.util.Arrays;
