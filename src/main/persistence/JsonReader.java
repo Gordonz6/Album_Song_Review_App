@@ -73,7 +73,7 @@ public class JsonReader {
             Song song = new Song(title, artist) ;
             song.setReview(score, review);
             mc.addMusicEntry(song);
-        } else if (type.equals("album")) {
+        } else {
             Album album = new Album(title, artist);
             album.setReview(score, review);
             JSONArray songsArray = jsonObject.getJSONArray("songs");

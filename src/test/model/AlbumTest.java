@@ -91,7 +91,7 @@ public class AlbumTest {
         assertTrue(details.contains("Artist: The Strokes"));
         assertTrue(details.contains("Score: 4.0"));
         assertTrue(details.contains("Review: Great Album!"));
-        assertTrue(details.contains("Songs:"));
+        assertTrue(details.contains("Tracklist:"));
         assertTrue(details.contains("Reptilia"));
         assertTrue(details.contains("Automatic Stop"));
     }

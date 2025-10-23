@@ -1,0 +1,23 @@
+{"musicEntries": [{
+    "score": 4.8,
+    "artist": "Daft Punk",
+    "review": "Funky masterpiece!",
+    "songs": [
+        {
+            "score": 0,
+            "artist": "Daft Punk",
+            "review": "No review yet.",
+            "type": "song",
+            "title": "Get Lucky"
+        },
+        {
+            "score": 0,
+            "artist": "Daft Punk",
+            "review": "No review yet.",
+            "type": "song",
+            "title": "Instant Crush"
+        }
+    ],
+    "type": "album",
+    "title": "Random Access Memories"
+}]}
