@@ -62,7 +62,7 @@ public class MusicReviewApp {
 
     }
 
-    // EFFECTS: displays menu of commands to users
+    // EFFECTS: displays main menu of commands to users
     private void displayMenu() {
         System.out.println("\nMusic Review App");
         System.out.println("\t1. Manage Songs");
@@ -92,18 +92,11 @@ public class MusicReviewApp {
         }
     }
 
-    // EFFECTS: displays and processes song related commands
-    @SuppressWarnings("methodlength")
+    // EFFECTS: processes song related commands
     private void manageSongs() {
         boolean inMenu = true;
         while (inMenu) {
-            System.out.println("\nSong Menu");
-            System.out.println("1. Add Song");
-            System.out.println("2. View All Songs");
-            System.out.println("3. Edit Song Score / Review");
-            System.out.println("4. Search Songs by Title");
-            System.out.println("0. Back to Main Menu");
-            System.out.print("Choose a command: ");
+            displaySongMenu();
 
             String command = input.nextLine();
             if (command.equals("0")) {
@@ -122,19 +115,23 @@ public class MusicReviewApp {
         }
     }
 
-    // EFFECTS: displays and processes album related commands
+    // EFFECTS: displays menu for song related commands to users
+    private void displaySongMenu() {
+        System.out.println("\nSong Menu");
+        System.out.println("1. Add Song");
+        System.out.println("2. View All Songs");
+        System.out.println("3. Edit Song Score / Review");
+        System.out.println("4. Search Songs by Title");
+        System.out.println("0. Back to Main Menu");
+        System.out.print("Choose a command: ");
+    }
+
+    // EFFECTS: processes album related commands
     @SuppressWarnings("methodlength")
     private void manageAlbums() {
         boolean inMenu = true;
         while (inMenu) {
-            System.out.println("\nAlbum Menu");
-            System.out.println("1. Add Album");
-            System.out.println("2. Add Song to Album");
-            System.out.println("3. View All Albums");
-            System.out.println("4. Edit Album Score / Review");
-            System.out.println("5. Search Albums by Title");
-            System.out.println("0. Back to Main Menu");
-            System.out.print("Choose an option: ");
+            displayAlbumMenu();
 
             String command = input.nextLine();
             if (command.equals("0")) {
@@ -155,17 +152,23 @@ public class MusicReviewApp {
         }
     }
 
-    // EFFECTS: displays and processes commands to view individual entry
-    //          or collections
+    // EFFECTS: displays menu for album related commands to users
+    private void displayAlbumMenu() {
+        System.out.println("\nAlbum Menu");
+        System.out.println("1. Add Album");
+        System.out.println("2. Add Song to Album");
+        System.out.println("3. View All Albums");
+        System.out.println("4. Edit Album Score / Review");
+        System.out.println("5. Search Albums by Title");
+        System.out.println("0. Back to Main Menu");
+        System.out.print("Choose an option: ");
+    }
+
+    // EFFECTS: processes commands to view individual entry or collections
     private void viewSearchMenu() {
         boolean inMenu = true;
         while (inMenu) {
-            System.out.println("\nView / Search Menu");
-            System.out.println("1. View All Items (Songs + Albums)");
-            System.out.println("2. Search All by Title");
-            System.out.println("0. Back to Main Menu");
-            System.out.print("Choose an option: ");
-
+            displayViewMenu();
             
             String command = input.nextLine();
             if (command.equals("0")) {
@@ -178,6 +181,15 @@ public class MusicReviewApp {
                 System.out.println("Invalid command");
             }
         }
+    }
+
+    // EFFECTS: displays menu for commands related to viewing collection
+    private void displayViewMenu() {
+        System.out.println("\nView / Search Menu");
+        System.out.println("1. View All Items (Songs + Albums)");
+        System.out.println("2. Search All by Title");
+        System.out.println("0. Back to Main Menu");
+        System.out.print("Choose an option: ");
     }
 
     // MODIFIES: this
