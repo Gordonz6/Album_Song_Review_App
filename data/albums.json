@@ -1,6 +1,6 @@
 {"musicEntries": [
     {
-        "score": 4.5,
+        "score": 4,
         "artist": "Pink Floyd",
         "review": "Great album with great moments.",
         "songs": [{
@@ -14,7 +14,7 @@
         "title": "Dark Side Of The Moon"
     },
     {
-        "score": 4.8,
+        "score": 4,
         "artist": "Kanye West",
         "review": "A lot of replayability and very energetic.",
         "songs": [
@@ -35,5 +35,13 @@
         ],
         "type": "album",
         "title": "Graduation"
+    },
+    {
+        "score": 0,
+        "artist": "Bruce Springsteen",
+        "review": "No review yet.",
+        "songs": [],
+        "type": "album",
+        "title": "Born To Run"
     }
 ]}

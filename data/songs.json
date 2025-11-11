@@ -1,13 +1,13 @@
 {"musicEntries": [
     {
-        "score": 4.8,
+        "score": 4,
         "artist": "Oasis",
         "review": "Amazing build up and great solos.",
         "type": "song",
         "title": "Champagne Supernova"
     },
     {
-        "score": 3.9,
+        "score": 3,
         "artist": "Kasabian",
         "review": "Great verse but chorus is underwhelming.",
         "type": "song",
@@ -19,5 +19,12 @@
         "review": "Super chill but the little interlude is annoying.",
         "type": "song",
         "title": "I'm Not In Love"
+    },
+    {
+        "score": 5,
+        "artist": "The Strokes",
+        "review": "Pure Class",
+        "type": "song",
+        "title": "Hard To Explain"
     }
 ]}
