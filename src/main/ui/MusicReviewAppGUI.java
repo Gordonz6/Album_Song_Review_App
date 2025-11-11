@@ -16,13 +16,25 @@ public class MusicReviewAppGUI extends JFrame {
         super("Music Review App"); // sets window title
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(600, 400);
-        setLayout(new GridLayout(1, 2));
+        setLayout(new BorderLayout());
 
         songModel = new DefaultListModel<>();
         albumModel = new DefaultListModel<>();
 
         songList = new JList<>(songModel);
         albumList = new JList<>(albumModel);
+        JPanel buttonPanel = new JPanel();
+        JButton addSongButton = new JButton("Add Song");
+        JButton addAlbumButton = new JButton("Add Album");
+        JButton saveButton = new JButton("Save");
+        JButton loadButton = new JButton("Load");
+
+        buttonPanel.add(addSongButton);
+        buttonPanel.add(addAlbumButton);
+        buttonPanel.add(saveButton);
+        buttonPanel.add(loadButton);
+
+        add(buttonPanel, BorderLayout.SOUTH);   
 
         add(new JScrollPane(songList));
         add(new JScrollPane(albumList));
