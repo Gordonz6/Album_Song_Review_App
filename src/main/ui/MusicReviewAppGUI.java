@@ -83,7 +83,7 @@ public class MusicReviewAppGUI extends JFrame {
         albumList = new JList<>(albumModel);
 
         songList.setCellRenderer(new MusicEntryRenderer());
-        albumList.setCellRenderer(new MusicEntryRenderer()); 
+        albumList.setCellRenderer(new MusicEntryRenderer());
 
         songList.setFixedCellHeight(60);
         albumList.setFixedCellHeight(60);
@@ -206,12 +206,17 @@ public class MusicReviewAppGUI extends JFrame {
             return; // user canceled
         }
 
-        // Add the song to the album
-        selectedAlbum.addSong(selectedSong);
-
-        // Confirmation message
-        JOptionPane.showMessageDialog(this,
-                "Added \"" + selectedSong.getTitle() + "\" to album \"" + selectedAlbum.getTitle() + "\".");
+        if (selectedAlbum.addSong(selectedSong)) {
+            JOptionPane.showMessageDialog(this,
+                    "Added \"" + selectedSong.getTitle() + "\" to album \"" + selectedAlbum.getTitle() + "\".",
+                    "Song Added",
+                    JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "That song is already in this album!",
+                    "Duplicate Song",
+                    JOptionPane.WARNING_MESSAGE);
+        }
 
         // Refresh album list display
         albumList.repaint();

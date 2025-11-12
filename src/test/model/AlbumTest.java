@@ -14,12 +14,18 @@ public class AlbumTest {
     private Album testAlbum;
     private Song testSong1;
     private Song testSong2;
+    private Song testSong3;
+    private Song testSong1dupe1;
+    private Song testSong1dupe2;
 
     @BeforeEach
     void runBefore() {
         testAlbum = new Album("Room On Fire", "The Strokes");
         testSong1 = new Song("Reptilia", "The Strokes");
         testSong2 = new Song("Automatic Stop", "The Strokes");
+        testSong3= new Song("Reptilia", "The Brokes");
+        testSong1dupe1 = new Song("reptilia", "The Strokes");
+        testSong1dupe2 = new Song("reptilia", "the strokes");
     }
 
     @Test
@@ -33,7 +39,7 @@ public class AlbumTest {
 
     @Test
     void testAddSong() {
-        testAlbum.addSong(testSong1);
+        assertTrue(testAlbum.addSong(testSong1));
         assertFalse(testAlbum.getSongs().isEmpty());
         assertEquals(1, testAlbum.getSongs().size());
         assertEquals(testSong1, testAlbum.getSongs().get(0));
@@ -41,12 +47,24 @@ public class AlbumTest {
 
     @Test
     void testAddSongMultiple() {
-        testAlbum.addSong(testSong2);
-        testAlbum.addSong(testSong1);
+        assertTrue(testAlbum.addSong(testSong2));
+        assertTrue(testAlbum.addSong(testSong1));
+        assertTrue(testAlbum.addSong(testSong3));
         assertFalse(testAlbum.getSongs().isEmpty());
-        assertEquals(2, testAlbum.getSongs().size());
+        assertEquals(3, testAlbum.getSongs().size());
         assertEquals(testSong2, testAlbum.getSongs().get(0));
         assertEquals(testSong1, testAlbum.getSongs().get(1));
+        assertEquals(testSong3, testAlbum.getSongs().get(2));
+    }
+
+    @Test
+    void testAddSongDuplicate() {
+        assertTrue(testAlbum.addSong(testSong1));
+        assertFalse(testAlbum.addSong(testSong1dupe1));
+        assertFalse(testAlbum.addSong(testSong1dupe2));
+        assertFalse(testAlbum.getSongs().isEmpty());
+        assertEquals(1, testAlbum.getSongs().size());
+        assertEquals(testSong1, testAlbum.getSongs().get(0));
     }
 
     @Test

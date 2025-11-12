@@ -27,8 +27,15 @@ public class Album extends MusicEntry {
     // REQUIRES: song is not null
     // MODIFIES: this
     // EFFECTS: adds the given song to this album's list of songs.
-    public void addSong(Song song) {
+    public boolean addSong(Song song) {
+        for (Song s : songs) {
+            if (s.getTitle().equalsIgnoreCase(song.getTitle())
+                    && s.getArtist().equalsIgnoreCase(song.getArtist())) {
+                return false;
+            }
+        }
         songs.add(song);
+        return true;
     }
 
     // REQUIRES: song is not null
