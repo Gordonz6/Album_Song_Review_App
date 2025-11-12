@@ -1,19 +1,36 @@
 package ui;
+
 import model.*;
 import javax.swing.*;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 
 // Custom renderer for songs and albums
+@ExcludeFromJacocoGeneratedReport
 public class MusicEntryRenderer extends JPanel implements ListCellRenderer<MusicEntry> {
     private JLabel titleLabel;
     private JLabel artistLabel;
+    private JLabel scoreLabel;
 
     public MusicEntryRenderer() {
-        setLayout(new BorderLayout());
+        setLayout(new BorderLayout(5, 5));
         titleLabel = new JLabel();
         artistLabel = new JLabel();
-        add(titleLabel, BorderLayout.NORTH);
-        add(artistLabel, BorderLayout.SOUTH);
+        scoreLabel = new JLabel();
+
+        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        artistLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        scoreLabel.setFont(new Font("SansSerif", Font.ITALIC, 12));
+
+        JPanel textPanel = new JPanel(new BorderLayout());
+        textPanel.setOpaque(false);
+        textPanel.add(titleLabel, BorderLayout.NORTH);
+        textPanel.add(artistLabel, BorderLayout.CENTER);
+
+        add(textPanel, BorderLayout.CENTER);
+        add(artistLabel, BorderLayout.EAST);
     }
 
     @Override
@@ -24,9 +41,13 @@ public class MusicEntryRenderer extends JPanel implements ListCellRenderer<Music
         titleLabel.setText(entry.getTitle());
         artistLabel.setText("by " + entry.getArtist());
         if (isSelected) {
-            setBackground(Color.LIGHT_GRAY);
+            setBackground(new Color(200, 220, 255));
         } else {
-            setBackground(Color.WHITE);
+            if (entry instanceof Album) {
+                setBackground(new Color(245, 235, 255));
+            } else {
+                setBackground(new Color(235, 245, 255));
+            }
         }
         setOpaque(true);
         return this;
