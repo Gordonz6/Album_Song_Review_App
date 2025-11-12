@@ -12,12 +12,18 @@ import java.awt.*;
 // Represents the graphical version of the Music Review Application
 public class MusicReviewAppGUI extends JFrame {
 
-    private DefaultListModel<MusicEntry> songModel;
-    private DefaultListModel<MusicEntry> albumModel;    
-    private JList<String> songList;
-    private JList<String> albumList;
     private MusicCollection songCollection;
     private MusicCollection albumCollection;
+
+    private DefaultListModel<MusicEntry> songModel;
+    private DefaultListModel<MusicEntry> albumModel;    
+    private JList<MusicEntry> songList;
+    private JList<MusicEntry> albumList;
+
+    private JButton addSongButton;
+    private JButton addAlbumButton;
+    private JButton saveButton;
+    private JButton loadButton;
 
     // EFFECTS: constructs the main GUI window
     public MusicReviewAppGUI() {
@@ -28,14 +34,19 @@ public class MusicReviewAppGUI extends JFrame {
 
         songModel = new DefaultListModel<>();
         albumModel = new DefaultListModel<>();
+        songList = new JList<>(songModel);
+        albumList = new JList<>(albumModel);
+
+        songList.setCellRenderer(new MusicEntryRenderer());
+        albumList.setCellRenderer(new MusicEntryRenderer());
 
         songCollection = new MusicCollection();
         albumCollection = new MusicCollection();
         JPanel buttonPanel = new JPanel();
-        JButton addSongButton = new JButton("Add Song");
-        JButton addAlbumButton = new JButton("Add Album");
-        JButton saveButton = new JButton("Save");
-        JButton loadButton = new JButton("Load");
+        addSongButton = new JButton("Add Song");
+        addAlbumButton = new JButton("Add Album");
+        saveButton = new JButton("Save");
+        loadButton = new JButton("Load");
 
         buttonPanel.add(addSongButton);
         buttonPanel.add(addAlbumButton);
@@ -44,10 +55,13 @@ public class MusicReviewAppGUI extends JFrame {
 
         addSongButton.addActionListener(e -> {
             String title = JOptionPane.showInputDialog(this, "Enter Song Title:");
-            if (title == null || title.isEmpty()) return;
+            if (title == null || title.isEmpty()) {
+                return;
+            }
             String artist = JOptionPane.showInputDialog(this, "Enter Artist:");
-            if (artist == null || artist.isEmpty()) return;
-
+            if (artist == null || artist.isEmpty()) {
+                return;
+            }
             Song song = new Song(title, artist);
             songCollection.addMusicEntry(song);
             songModel.addElement(song);
@@ -55,10 +69,13 @@ public class MusicReviewAppGUI extends JFrame {
 
         addAlbumButton.addActionListener(e -> {
             String title = JOptionPane.showInputDialog(this, "Enter Album Title:");
-            if (title == null || title.isEmpty()) return;
+            if (title == null || title.isEmpty()) {
+                return;
+            }
             String artist = JOptionPane.showInputDialog(this, "Enter Artist:");
-            if (artist == null || artist.isEmpty()) return;
-
+            if (artist == null || artist.isEmpty()) {
+                return;
+            }
             Album album = new Album(title, artist);
             albumCollection.addMusicEntry(album);
             albumModel.addElement(album);
