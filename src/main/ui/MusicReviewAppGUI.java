@@ -51,6 +51,8 @@ public class MusicReviewAppGUI extends JFrame {
         jsonReaderAlbums = new JsonReader(ALBUMS_STORE);
 
         initializeGraphics();
+        addListContextMenus();
+        enableAlbumDoubleClick();
     }
 
     // MODIFIES: this
@@ -196,5 +198,78 @@ public class MusicReviewAppGUI extends JFrame {
             JOptionPane.showMessageDialog(this, "Error: Unable to load collection.", "Error",
                     JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds right-click menu to both song and album lists
+    private void addListContextMenus() {
+        addContextMenuToList(songList, songModel, songCollection);
+        addContextMenuToList(albumList, albumModel, albumCollection);
+    }
+
+    // EFFECTS: creates and attaches context menu for given list
+    private void addContextMenuToList(JList<MusicEntry> list, DefaultListModel<MusicEntry> model,
+            MusicCollection collection) {
+        JPopupMenu menu = new JPopupMenu();
+
+        JMenuItem editItem = new JMenuItem("Edit Score / Review");
+        JMenuItem deleteItem = new JMenuItem("Delete");
+
+        editItem.addActionListener(e -> {
+            int index = list.getSelectedIndex();
+            if (index != -1) {
+                MusicEntry entry = model.get(index);
+                String scoreInput = JOptionPane.showInputDialog(this, "Enter score [0.0 - 5.0]:", entry.getScore());
+                if (scoreInput == null)
+                    return;
+                double score = Double.parseDouble(scoreInput);
+                String review = JOptionPane.showInputDialog(this, "Enter review:", entry.getReview());
+                entry.setReview(score, review);
+                list.repaint();
+            }
+        });
+
+        deleteItem.addActionListener(e -> {
+            int index = list.getSelectedIndex();
+            if (index != -1) {
+                MusicEntry entry = model.remove(index);
+                collection.getMusicEntries().remove(entry);
+            }
+        });
+
+        menu.add(editItem);
+        menu.add(deleteItem);
+
+        list.setComponentPopupMenu(menu);
+    }
+
+    // EFFECTS: allows double-clicking an album to view its songs
+    private void enableAlbumDoubleClick() {
+        albumList.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                if (evt.getClickCount() == 2) { // double-click
+                    int index = albumList.locationToIndex(evt.getPoint());
+                    if (index != -1) {
+                        Album album = (Album) albumModel.get(index);
+                        showAlbumSongs(album);
+                    }
+                }
+            }
+        });
+    }
+
+    // EFFECTS: displays dialog showing songs in selected album
+    private void showAlbumSongs(Album album) {
+        DefaultListModel<String> songTitles = new DefaultListModel<>();
+        for (Song song : album.getSongs()) {
+            songTitles.addElement(song.getTitle() + " by " + song.getArtist());
+        }
+
+        JList<String> list = new JList<>(songTitles);
+        list.setBorder(BorderFactory.createTitledBorder(album.getTitle() + " — " + album.getArtist()));
+        list.setVisibleRowCount(6);
+
+        JOptionPane.showMessageDialog(this, new JScrollPane(list),
+                "Songs in " + album.getTitle(), JOptionPane.INFORMATION_MESSAGE);
     }
 }

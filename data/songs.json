@@ -26,5 +26,12 @@
         "review": "Pure Class",
         "type": "song",
         "title": "Hard To Explain"
+    },
+    {
+        "score": 4,
+        "artist": "Jamiroquai",
+        "review": "Immaculate vibes.",
+        "type": "song",
+        "title": "Virtual Reality"
     }
 ]}
