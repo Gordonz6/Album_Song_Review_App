@@ -35,6 +35,8 @@ public class MusicReviewAppGUI extends JFrame {
 
     private JButton addSongButton;
     private JButton addAlbumButton;
+    private JButton addSongToAlbumButton;
+    private JButton viewAlbumSongsButton;
     private JButton saveButton;
     private JButton loadButton;
 
@@ -104,11 +106,15 @@ public class MusicReviewAppGUI extends JFrame {
 
         addSongButton = new JButton("Add Song");
         addAlbumButton = new JButton("Add Album");
+        addSongToAlbumButton = new JButton("Add Song to Album");
+        viewAlbumSongsButton = new JButton("View Songs in Album");
         saveButton = new JButton("Save");
         loadButton = new JButton("Load");
 
         buttonPanel.add(addSongButton);
         buttonPanel.add(addAlbumButton);
+        buttonPanel.add(addSongToAlbumButton);
+        buttonPanel.add(viewAlbumSongsButton);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
 
@@ -122,6 +128,8 @@ public class MusicReviewAppGUI extends JFrame {
     private void addButtonListeners() {
         addSongButton.addActionListener(e -> addSong());
         addAlbumButton.addActionListener(e -> addAlbum());
+        addSongToAlbumButton.addActionListener(e -> addSongToAlbum());
+        // viewAlbumSongsButton.addActionListener(e -> viewSongsInAlbum());
         saveButton.addActionListener(e -> saveCollections());
         loadButton.addActionListener(e -> loadCollections());
     }
@@ -156,6 +164,56 @@ public class MusicReviewAppGUI extends JFrame {
         Album album = new Album(title, artist);
         albumCollection.addMusicEntry(album);
         albumModel.addElement(album);
+    }
+
+    // EFFECTS: allows user to add an existing song to an existing album
+    private void addSongToAlbum() {
+        if (songCollection.getMusicEntries().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No songs available. Please add songs first.");
+            return;
+        }
+        if (albumCollection.getMusicEntries().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No albums available. Please add albums first.");
+            return;
+        }
+
+        // Prompt user to choose a song
+        Song selectedSong = (Song) JOptionPane.showInputDialog(
+                this,
+                "Select a song to add:",
+                "Choose Song",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                songCollection.getMusicEntries().toArray(),
+                null);
+
+        if (selectedSong == null) {
+            return; // user canceled
+        }
+
+        // Prompt user to choose an album
+        Album selectedAlbum = (Album) JOptionPane.showInputDialog(
+                this,
+                "Select an album to add the song to:",
+                "Choose Album",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                albumCollection.getMusicEntries().toArray(),
+                null);
+
+        if (selectedAlbum == null) {
+            return; // user canceled
+        }
+
+        // Add the song to the album
+        selectedAlbum.addSong(selectedSong);
+
+        // Confirmation message
+        JOptionPane.showMessageDialog(this,
+                "Added \"" + selectedSong.getTitle() + "\" to album \"" + selectedAlbum.getTitle() + "\".");
+
+        // Refresh album list display
+        albumList.repaint();
     }
 
     // EFFECTS: saves both song and album collections to file
@@ -220,8 +278,9 @@ public class MusicReviewAppGUI extends JFrame {
             if (index != -1) {
                 MusicEntry entry = model.get(index);
                 String scoreInput = JOptionPane.showInputDialog(this, "Enter score [0.0 - 5.0]:", entry.getScore());
-                if (scoreInput == null)
+                if (scoreInput == null) {
                     return;
+                }
                 double score = Double.parseDouble(scoreInput);
                 String review = JOptionPane.showInputDialog(this, "Enter review:", entry.getReview());
                 entry.setReview(score, review);
