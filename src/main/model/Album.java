@@ -31,6 +31,13 @@ public class Album extends MusicEntry {
         songs.add(song);
     }
 
+    // REQUIRES: song is not null
+    // MODIFIES: this
+    // EFFECTS: removes the given song from this album's list of songs.
+    public void removeSong(Song song) {
+        songs.remove(song);
+    }
+
     // EFFECTS: returns the songs in album
     public List<Song> getSongs() {
         return songs;
@@ -68,5 +75,10 @@ public class Album extends MusicEntry {
         json.put("songs", jsonSongs);
 
         return json;
+    }
+
+    @Override
+    public String toString() {
+        return "[Album] " + title + " by " + artist;
     }
 }

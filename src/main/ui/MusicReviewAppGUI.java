@@ -13,6 +13,7 @@ import persistence.JsonWriter;
 import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.List;
 
 // Represents the graphical version of the Music Review Application
 @ExcludeFromJacocoGeneratedReport
@@ -61,7 +62,7 @@ public class MusicReviewAppGUI extends JFrame {
     // EFFECTS: initializes main window and its panels
     private void initializeGraphics() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(750, 500);
+        setSize(800, 550);
         setLayout(new BorderLayout(10, 10));
 
         add(createListPanel(), BorderLayout.CENTER);
@@ -82,7 +83,7 @@ public class MusicReviewAppGUI extends JFrame {
         albumList = new JList<>(albumModel);
 
         songList.setCellRenderer(new MusicEntryRenderer());
-        albumList.setCellRenderer(new MusicEntryRenderer());
+        albumList.setCellRenderer(new MusicEntryRenderer()); 
 
         songList.setFixedCellHeight(60);
         albumList.setFixedCellHeight(60);
@@ -129,7 +130,7 @@ public class MusicReviewAppGUI extends JFrame {
         addSongButton.addActionListener(e -> addSong());
         addAlbumButton.addActionListener(e -> addAlbum());
         addSongToAlbumButton.addActionListener(e -> addSongToAlbum());
-        // viewAlbumSongsButton.addActionListener(e -> viewSongsInAlbum());
+        viewAlbumSongsButton.addActionListener(e -> viewSongsInAlbum());
         saveButton.addActionListener(e -> saveCollections());
         loadButton.addActionListener(e -> loadCollections());
     }
@@ -214,6 +215,84 @@ public class MusicReviewAppGUI extends JFrame {
 
         // Refresh album list display
         albumList.repaint();
+    }
+
+    // EFFECTS: lets user pick an album and view all its songs; allows optional song
+    // removal
+    private void viewSongsInAlbum() {
+        if (albumCollection.getMusicEntries().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No albums available. Please add an album first.");
+            return;
+        }
+
+        // Prompt user to choose which album to view
+        Album selectedAlbum = (Album) JOptionPane.showInputDialog(
+                this,
+                "Select an album to view its songs:",
+                "Choose Album",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                albumCollection.getMusicEntries().toArray(),
+                null);
+
+        if (selectedAlbum == null) {
+            return; // user canceled
+        }
+
+        // Get the songs in the selected album
+        List<Song> songs = selectedAlbum.getSongs();
+
+        if (songs.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "This album has no songs yet.");
+            return;
+        }
+
+        // Build a string with song details
+        StringBuilder songList = new StringBuilder();
+        for (Song s : songs) {
+            songList.append("- ").append(s.getTitle())
+                    .append(" by ").append(s.getArtist());
+            if (s.getScore() > 0) {
+                songList.append(" (Score: ").append(s.getScore()).append(")");
+            }
+            songList.append("\n");
+        }
+
+        // Show the list of songs
+        int choice = JOptionPane.showConfirmDialog(
+                this,
+                songList.toString() + "\n\nDo you want to remove a song?",
+                "Songs in " + selectedAlbum.getTitle(),
+                JOptionPane.YES_NO_OPTION);
+
+        if (choice == JOptionPane.YES_OPTION) {
+            removeSongFromAlbum(selectedAlbum);
+        }
+    }
+
+    // MODIFIES: selectedAlbum
+    // EFFECTS: lets user choose a song to remove from the album
+    private void removeSongFromAlbum(Album selectedAlbum) {
+        if (selectedAlbum.getSongs().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No songs to remove.");
+            return;
+        }
+
+        Song songToRemove = (Song) JOptionPane.showInputDialog(
+                this,
+                "Select a song to remove:",
+                "Remove Song",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                selectedAlbum.getSongs().toArray(),
+                null);
+
+        if (songToRemove != null) {
+            selectedAlbum.removeSong(songToRemove);
+            JOptionPane.showMessageDialog(this,
+                    "Removed \"" + songToRemove.getTitle() + "\" from album \"" + selectedAlbum.getTitle() + "\".");
+            albumList.repaint();
+        }
     }
 
     // EFFECTS: saves both song and album collections to file

@@ -51,5 +51,7 @@ public abstract class MusicEntry implements Writable {
     // EFFECTS: returns a string summary of this item
     public abstract String getDetails();
 
-    
+    // EFFECTS: returns a string containing the title and artist of
+    //          entry
+    public abstract String toString();
 }

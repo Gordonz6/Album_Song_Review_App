@@ -56,4 +56,9 @@ public class SongTest {
         assertTrue(details.contains("Score: 4.0"));
         assertTrue(details.contains("Review: Great Song!"));
     }
+
+    @Test
+    public void testToString() {
+        assertEquals("[Song] Reptilia by The Strokes", testSong.toString());
+    }
 }

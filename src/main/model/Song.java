@@ -33,4 +33,9 @@ public class Song extends MusicEntry {
         json.put("review", review);
         return json;
     }
+
+    @Override
+    public String toString() {
+        return "[Song] " + title + " by " + artist;
+    }
 }

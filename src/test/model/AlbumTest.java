@@ -50,6 +50,33 @@ public class AlbumTest {
     }
 
     @Test
+    void testRemoveSong() {
+        testAlbum.addSong(testSong1);
+        testAlbum.removeSong(testSong1);
+        assertTrue(testAlbum.getSongs().isEmpty());
+        assertEquals(0, testAlbum.getSongs().size());
+    }
+
+    @Test
+    void testRemoveSongMultiple() {
+        testAlbum.addSong(testSong1);
+        testAlbum.addSong(testSong2);
+        testAlbum.removeSong(testSong1);
+        testAlbum.removeSong(testSong2);
+        assertTrue(testAlbum.getSongs().isEmpty());
+        assertEquals(0, testAlbum.getSongs().size());
+    }
+
+    @Test
+    void testRemoveSongNone() {
+        testAlbum.addSong(testSong1);
+        testAlbum.removeSong(testSong2);
+        assertFalse(testAlbum.getSongs().isEmpty());
+        assertEquals(1, testAlbum.getSongs().size());
+        assertEquals(testSong1, testAlbum.getSongs().get(0));
+    }
+
+    @Test
     void testAddReview() {
         testAlbum.setReview(4.0, "Great Album!");
         assertEquals(4.0, testAlbum.getScore());
@@ -94,5 +121,10 @@ public class AlbumTest {
         assertTrue(details.contains("Tracklist:"));
         assertTrue(details.contains("Reptilia"));
         assertTrue(details.contains("Automatic Stop"));
+    }
+
+    @Test
+    public void testToString() {
+        assertEquals("[Album] Room On Fire by The Strokes", testAlbum.toString());
     }
 }
