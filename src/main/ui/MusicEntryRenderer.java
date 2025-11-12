@@ -33,26 +33,6 @@ public class MusicEntryRenderer extends JLabel implements ListCellRenderer<Music
         add(artistLabel, BorderLayout.EAST);
     }
 
-    // @Override
-    // public Component getListCellRendererComponent(
-    // JList<? extends MusicEntry> list, MusicEntry entry,
-    // int index, boolean isSelected, boolean cellHasFocus) {
-
-    // titleLabel.setText(entry.getTitle());
-    // artistLabel.setText("by " + entry.getArtist());
-    // if (isSelected) {
-    // setBackground(new Color(200, 220, 255));
-    // } else {
-    // if (entry instanceof Album) {
-    // setBackground(new Color(245, 235, 255));
-    // } else {
-    // setBackground(new Color(235, 245, 255));
-    // }
-    // }
-    // setOpaque(true);
-    // return this;
-    // }
-
     @Override
     public Component getListCellRendererComponent(JList<? extends MusicEntry> list,
             MusicEntry value,

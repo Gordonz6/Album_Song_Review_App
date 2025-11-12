@@ -22,10 +22,38 @@ public class MusicCollection implements Writable {
         return new ArrayList<>(musicEntries);
     }
 
+    // EFFECTS: returns a list of all songs in this collection
+    public List<Song> getSongs() {
+        List<Song> songs = new ArrayList<>();
+        for (MusicEntry entry : musicEntries) {
+            if (entry instanceof Song) {
+                songs.add((Song) entry);
+            }
+        }
+        return songs;
+    }
+
+    // EFFECTS: returns a list of all albums in this collection
+    public List<Album> getAlbums() {
+        List<Album> albums = new ArrayList<>();
+        for (MusicEntry entry : musicEntries) {
+            if (entry instanceof Album) {
+                albums.add((Album) entry);
+            }
+        }
+        return albums;
+    }
+
     // MODIFIES: this
     // EFFECTS: adds the given music entry to the collection
     public void addMusicEntry(MusicEntry musicEntry) {
         musicEntries.add(musicEntry);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: removes the given music entry to the collection
+    public void removeMusicEntry(MusicEntry musicEntry) {
+        musicEntries.remove(musicEntry);
     }
 
     // EFFECTS: if collections contains any music entries with the
@@ -40,9 +68,9 @@ public class MusicCollection implements Writable {
         }
         return matches;
     }
-    
+
     @Override
-    
+
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         JSONArray jsonArray = new JSONArray();
