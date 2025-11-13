@@ -27,5 +27,13 @@ I enjoy listening to music and in particular I am trying to get into and enjoy a
 - As a user, I want to able to save my music collection to file if I want to.
 - As a user, I want to able to load my music collection from file if I want to.
 
+## Instructions for End User
+
+- You can view the panel that displays the songs that have already been added to an album by either double clicking the album, or clicking the `View Songs In Album` button and then choosing the album.
+- You can add multiple songs/albums to the collection by clicking the `Add Song`/`Add Album` button.
+- You can add multiple songs to an existing album by clicking the `Add Song To Album` button, selecting an existing song and then the album.
+- You can locate my visual component by...
+- You can save the state of my application by clicking the `Save` button.
+- You can reload the state of my application by clicking the `Load` button.
 
 An example of text with **bold** and *italic* fonts.  
