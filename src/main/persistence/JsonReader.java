@@ -67,7 +67,7 @@ public class JsonReader {
 
         String title = jsonObject.getString("title");
         String artist = jsonObject.getString("artist");
-        int score = jsonObject.getInt("score");
+        double score = jsonObject.getDouble("score");
         String review = jsonObject.getString("review");
 
         if (type.equals("song")) {
@@ -81,7 +81,7 @@ public class JsonReader {
             for (Object songObj : songsArray) {
                 JSONObject songJson = (JSONObject) songObj;
                 Song song = new Song(songJson.getString("title"), songJson.getString("artist"));
-                song.setReview(songJson.getInt("score"), songJson.getString("review"));
+                song.setReview(songJson.getDouble("score"), songJson.getString("review"));
                 album.addSong(song);
             }
             mc.addMusicEntry(album);

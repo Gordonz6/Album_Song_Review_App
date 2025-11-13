@@ -9,13 +9,16 @@ import java.awt.*;
 
 // Custom renderer for songs and albums
 @ExcludeFromJacocoGeneratedReport
-public class MusicEntryRenderer extends JLabel implements ListCellRenderer<MusicEntry> {
+public class MusicEntryRenderer extends JPanel implements ListCellRenderer<MusicEntry> {
     private JLabel titleLabel;
     private JLabel artistLabel;
     private JLabel scoreLabel;
+    private JPanel textPanel;
 
     public MusicEntryRenderer() {
-        setLayout(new BorderLayout(5, 5));
+        setLayout(new BorderLayout(10, 5));
+        setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
         titleLabel = new JLabel();
         artistLabel = new JLabel();
         scoreLabel = new JLabel();
@@ -23,14 +26,15 @@ public class MusicEntryRenderer extends JLabel implements ListCellRenderer<Music
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
         artistLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
         scoreLabel.setFont(new Font("SansSerif", Font.ITALIC, 12));
+        scoreLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 
-        JPanel textPanel = new JPanel(new BorderLayout());
+        textPanel = new JPanel(new BorderLayout());
         textPanel.setOpaque(false);
         textPanel.add(titleLabel, BorderLayout.NORTH);
-        textPanel.add(artistLabel, BorderLayout.CENTER);
+        textPanel.add(artistLabel, BorderLayout.SOUTH);
 
         add(textPanel, BorderLayout.CENTER);
-        add(artistLabel, BorderLayout.EAST);
+        add(scoreLabel, BorderLayout.EAST);
     }
 
     @Override
@@ -40,17 +44,26 @@ public class MusicEntryRenderer extends JLabel implements ListCellRenderer<Music
             boolean isSelected,
             boolean cellHasFocus) {
 
-        // Display title, artist, and score
-        String display = value.getTitle() + " — " + value.getArtist()
-                + "   ⭐ " + String.format("%.1f", value.getScore()) + "/5.0";
+        // // Display title, artist, and score
+        // String display = value.getTitle() + " — " + value.getArtist()
+        //         + "   ⭐ " + String.format("%.1f", value.getScore()) + "/5.0";
+        titleLabel.setText(value.getTitle());
+        artistLabel.setText(value.getArtist());
+        scoreLabel.setText("⭐ " + String.format("%.1f", value.getScore()) + "/5.0");
 
-        setText(display);
+        // setText(display);
 
         // Colors for selection
         if (isSelected) {
-            setBackground(new Color(245, 235, 255));
+            setBackground(list.getSelectionBackground());
+            titleLabel.setForeground(list.getSelectionForeground());
+            artistLabel.setForeground(list.getSelectionForeground());
+            scoreLabel.setForeground(list.getSelectionForeground());
         } else {
-            setBackground(new Color(235, 245, 255));
+            setBackground(list.getBackground());
+            titleLabel.setForeground(list.getForeground());
+            artistLabel.setForeground(list.getForeground());
+            scoreLabel.setForeground(list.getForeground());
         }
         setOpaque(true);
         return this;

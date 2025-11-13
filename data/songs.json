@@ -1,6 +1,6 @@
 {"musicEntries": [
     {
-        "score": 4,
+        "score": 4.4,
         "artist": "Oasis",
         "review": "Amazing build up and great solos.",
         "type": "song",
@@ -33,5 +33,40 @@
         "review": "Immaculate vibes.",
         "type": "song",
         "title": "Virtual Reality"
+    },
+    {
+        "score": 3,
+        "artist": "Kanye West",
+        "review": "Very chill ",
+        "type": "song",
+        "title": "Good Morning"
+    },
+    {
+        "score": 3,
+        "artist": "Pink Floyd",
+        "review": "Great on its own",
+        "type": "song",
+        "title": "Time"
+    },
+    {
+        "score": 3,
+        "artist": "Kanye West",
+        "review": "Gets repetitive after a few listens",
+        "type": "song",
+        "title": "Stronger"
+    },
+    {
+        "score": 4,
+        "artist": "Bruce Springsteen",
+        "review": "Peak Bruce Springsteen",
+        "type": "song",
+        "title": "Thunder Road"
+    },
+    {
+        "score": 4,
+        "artist": "Arctic Monkeys",
+        "review": "Very pretty guitars.",
+        "type": "song",
+        "title": "Mardy Bum"
     }
 ]}

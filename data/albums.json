@@ -4,9 +4,9 @@
         "artist": "Pink Floyd",
         "review": "Great album with great moments.",
         "songs": [{
-            "score": 0,
+            "score": 3,
             "artist": "Pink Floyd",
-            "review": "No review yet.",
+            "review": "Great on its own",
             "type": "song",
             "title": "Time"
         }],
@@ -19,16 +19,16 @@
         "review": "A lot of replayability and very energetic.",
         "songs": [
             {
-                "score": 0,
+                "score": 3,
                 "artist": "Kanye West",
-                "review": "No review yet.",
+                "review": "Very chill ",
                 "type": "song",
                 "title": "Good Morning"
             },
             {
-                "score": 0,
+                "score": 3,
                 "artist": "Kanye West",
-                "review": "No review yet.",
+                "review": "Gets repetitive after a few listens",
                 "type": "song",
                 "title": "Stronger"
             }
@@ -37,11 +37,45 @@
         "title": "Graduation"
     },
     {
-        "score": 0,
+        "score": 3,
         "artist": "Bruce Springsteen",
-        "review": "No review yet.",
-        "songs": [],
+        "review": "Super Americana.",
+        "songs": [{
+            "score": 4,
+            "artist": "Bruce Springsteen",
+            "review": "Peak Bruce Springsteen",
+            "type": "song",
+            "title": "Thunder Road"
+        }],
         "type": "album",
         "title": "Born To Run"
+    },
+    {
+        "score": 4.7,
+        "artist": "Oasis",
+        "review": "Super well rounded and filled with anthems.",
+        "songs": [{
+            "score": 4,
+            "artist": "Oasis",
+            "review": "Amazing build up and great solos.",
+            "type": "song",
+            "title": "Champagne Supernova"
+        }],
+        "type": "album",
+        "title": "(What's The Story) Morning Glory?"
+    },
+    {
+        "score": 4,
+        "artist": "Arctic Monkeys",
+        "review": "Great debut and a huge amount of energy.",
+        "songs": [{
+            "score": 4,
+            "artist": "Arctic Monkeys",
+            "review": "Very pretty guitars.",
+            "type": "song",
+            "title": "Mardy Bum"
+        }],
+        "type": "album",
+        "title": "Whatever People Say I am, That's What I Am Not"
     }
 ]}
