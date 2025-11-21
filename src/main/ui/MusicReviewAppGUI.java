@@ -231,7 +231,7 @@ public class MusicReviewAppGUI extends JFrame {
     }
 
     // EFFECTS: lets user pick an album and view all its songs; allows optional song
-    // removal
+    //          removal
     private void viewSongsInAlbum() {
         if (albumCollection.getMusicEntries().isEmpty()) {
             JOptionPane.showMessageDialog(this, "No albums available. Please add an album first.");
@@ -261,9 +261,9 @@ public class MusicReviewAppGUI extends JFrame {
             jsonWriterAlbums.close();
 
             JOptionPane.showMessageDialog(this, "Collections successfully saved!", 
-                "Save Success", 
-                JOptionPane.INFORMATION_MESSAGE, 
-                emojiIcon);
+                    "Save Success", 
+                          JOptionPane.INFORMATION_MESSAGE, 
+                          emojiIcon);
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Error: Unable to save collection.", "Error",
                     JOptionPane.ERROR_MESSAGE);
@@ -283,8 +283,8 @@ public class MusicReviewAppGUI extends JFrame {
 
             JOptionPane.showMessageDialog(this, "Collections successfully loaded!",
                     "Load Success",
-                    JOptionPane.INFORMATION_MESSAGE,
-                    catIcon);
+                          JOptionPane.INFORMATION_MESSAGE,
+                          catIcon);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Error: Unable to load collection.", "Error",
                     JOptionPane.ERROR_MESSAGE);
@@ -316,7 +316,7 @@ public class MusicReviewAppGUI extends JFrame {
         list.setComponentPopupMenu(menu);
     }
 
-    // MODIFIES: this (songCollection or albumCollection)
+    // MODIFIES: this
     // EFFECTS: handles the logic for editing a selected list entry's review
     private void handleEditEntry(JList<MusicEntry> list) {
         int index = list.getSelectedIndex();
@@ -341,8 +341,8 @@ public class MusicReviewAppGUI extends JFrame {
     }
 
     // EFFECTS: prompts the user for a score (0.0 - 5.0) for the given entry.
-    // Returns the valid double score, or returns null if the user cancels
-    // or provides an invalid number.
+    //          Returns the valid double score, or returns null if the user cancels
+    //          or provides an invalid number.
     private Double promptForValidScore(MusicEntry entry) {
         String scoreInput = JOptionPane.showInputDialog(this, "Enter score [0.0 - 5.0]:", entry.getScore());
         if (scoreInput == null) {
@@ -423,7 +423,7 @@ public class MusicReviewAppGUI extends JFrame {
     }
 
     // EFFECTS: shows a dialog to select an entry from a list. Returns selected
-    // entry or null.
+    //          entry or null.
     private Album showEntrySelectionDialogAlbum(String title, String message, Object[] entries) {
         Object selected = JOptionPane.showInputDialog(
                 this,
@@ -441,7 +441,7 @@ public class MusicReviewAppGUI extends JFrame {
     }
 
     // EFFECTS: shows a dialog to select an entry from a list. Returns selected
-    // entry or null.
+    //          entry or null.
     private Song showEntrySelectionDialogSong(String title, String message, Object[] entries) {
         Object selected = JOptionPane.showInputDialog(
                 this,
@@ -458,9 +458,9 @@ public class MusicReviewAppGUI extends JFrame {
         return null;
     }
 
-    // MODIFIES: this (albumCollection)
+    // MODIFIES: this 
     // EFFECTS: Displays songs in an album and prompts user to (optionally) remove
-    // one
+    //          one
     private void showAlbumSongsAndPromptRemove(Album selectedAlbum) {
         List<Song> songs = selectedAlbum.getSongs();
 
@@ -490,7 +490,7 @@ public class MusicReviewAppGUI extends JFrame {
         }
     }
 
-    // MODIFIES: this (albumCollection)
+    // MODIFIES: this
     // EFFECTS: lets user choose a song to remove from the album
     private void removeSongFromAlbum(Album selectedAlbum) {
         if (selectedAlbum.getSongs().isEmpty()) {
@@ -509,7 +509,7 @@ public class MusicReviewAppGUI extends JFrame {
         }
     }
 
-    // MODIFIES: model
+    // MODIFIES: this
     // EFFECTS: clears the given model and repopulates it from the given collection
     private void populateModel(DefaultListModel<MusicEntry> model, MusicCollection collection) {
         model.clear();

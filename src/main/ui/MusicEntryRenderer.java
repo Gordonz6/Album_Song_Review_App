@@ -15,6 +15,8 @@ public class MusicEntryRenderer extends JPanel implements ListCellRenderer<Music
     private JLabel scoreLabel;
     private JPanel textPanel;
 
+    // EFFECTS: Constructs a new renderer with initialized layout and styling for 
+    //          title, artist, and score labels.
     public MusicEntryRenderer() {
         setLayout(new BorderLayout(10, 5));
         setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
@@ -38,6 +40,10 @@ public class MusicEntryRenderer extends JPanel implements ListCellRenderer<Music
     }
 
     @Override
+    // REQUIRES: value != null
+    // MODIFIES: this
+    // EFFECTS: Updates the labels to show the entry's details (title, artist, score), 
+    //          sets background/foreground colors based on selection state, and returns this component.
     public Component getListCellRendererComponent(JList<? extends MusicEntry> list,
             MusicEntry value,
             int index,
