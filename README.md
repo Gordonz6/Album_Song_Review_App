@@ -32,7 +32,7 @@ I enjoy listening to music and in particular I am trying to get into and enjoy a
 - You can add multiple songs/albums to the collection by clicking the `Add Song`/`Add Album` button.
 - You can add multiple songs to an existing album by clicking the `Add Song To Album` button, selecting an existing song and then the album.
 - You can view the panel that displays the songs that have already been added to an album by either double clicking the album, or clicking the `View Songs In Album` button and then choosing the album.
-- You can locate my visual component by...
+- You can locate my visual component by adding new songs/albums (`Add Song`/`Add Album`), and/or saving/loading (`Save`/`Load`) your collection.
 - You can save the state of my application by clicking the `Save` button.
 - You can reload the state of my application by clicking the `Load` button.
 

@@ -34,6 +34,11 @@ public class MusicReviewAppGUI extends JFrame {
     private JList<MusicEntry> songList;
     private JList<MusicEntry> albumList;
 
+    private Icon catIcon;
+    private Icon monkeyIcon;
+    private Icon batemanIcon;
+    private Icon emojiIcon;
+
     // EFFECTS: constructs the main GUI window
     public MusicReviewAppGUI() {
         super("🎶 Music Review App");
@@ -46,6 +51,11 @@ public class MusicReviewAppGUI extends JFrame {
         jsonReaderSongs = new JsonReader(SONGS_STORE);
         jsonReaderAlbums = new JsonReader(ALBUMS_STORE);
 
+        catIcon = new ImageIcon("./././resources/Cat.jpg");
+        monkeyIcon = new ImageIcon("./././resources/Monkey.jpeg");
+        batemanIcon = new ImageIcon("./././resources/Bateman.jpg");
+        emojiIcon = new ImageIcon("./././resources/Emoji.png");
+
         initializeGraphics();
         addListContextMenus();
         enableAlbumDoubleClick();
@@ -55,7 +65,7 @@ public class MusicReviewAppGUI extends JFrame {
     // EFFECTS: initializes main window and its panels
     private void initializeGraphics() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(800, 550);
+        setSize(1000, 600);
         setLayout(new BorderLayout(10, 10));
 
         add(createListPanel(), BorderLayout.CENTER);
@@ -126,11 +136,23 @@ public class MusicReviewAppGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: prompts user for song info and adds to collection and list
     private void addSong() {
-        String title = JOptionPane.showInputDialog(this, "Enter Song Title:");
+        String title = (String) JOptionPane.showInputDialog(this, "Enter Song Title:",
+                "Add Song",
+                JOptionPane.PLAIN_MESSAGE,
+                monkeyIcon,
+                null,
+                null);
+
         if (isInvalidInput(title)) {
             return;
         }
-        String artist = JOptionPane.showInputDialog(this, "Enter Artist:");
+        String artist = (String) JOptionPane.showInputDialog(this, "Enter Artist:", 
+                "Add Song", 
+                JOptionPane.PLAIN_MESSAGE, 
+                monkeyIcon, 
+                null, 
+                null);
+                
         if (isInvalidInput(artist)) {
             return;
         }
@@ -142,11 +164,23 @@ public class MusicReviewAppGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: prompts user for album info and adds to collection and list
     private void addAlbum() {
-        String title = JOptionPane.showInputDialog(this, "Enter Album Title:");
+        String title = (String) JOptionPane.showInputDialog(this, "Enter Album Title:", 
+                "Add Album", 
+                JOptionPane.PLAIN_MESSAGE, 
+                batemanIcon, 
+                null, 
+                null);
+
         if (isInvalidInput(title)) {
             return;
         }
-        String artist = JOptionPane.showInputDialog(this, "Enter Artist:");
+        String artist = (String) JOptionPane.showInputDialog(this, "Enter Artist:", 
+                "Add Album", 
+                JOptionPane.PLAIN_MESSAGE, 
+                batemanIcon, 
+                null, 
+                null);
+
         if (isInvalidInput(artist)) {
             return;
         }
@@ -155,7 +189,7 @@ public class MusicReviewAppGUI extends JFrame {
         albumModel.addElement(album);
     }
 
-    // MODIFIES: this (albumCollection)
+    // MODIFIES: this
     // EFFECTS: allows user to add an existing song to an existing album
     private void addSongToAlbum() {
         if (songCollection.getMusicEntries().isEmpty()) {
@@ -167,19 +201,24 @@ public class MusicReviewAppGUI extends JFrame {
             return;
         }
 
-        // Refactored selection logic into a helper
-        Song selectedSong = showEntrySelectionDialog("Choose Song", "Select a song to add:",
+        Song selectedSong = showEntrySelectionDialogSong("Choose Song", "Select a song to add:",
                 songCollection.getMusicEntries().toArray());
         if (selectedSong == null) {
-            return; // user canceled
+            return;
         }
 
-        Album selectedAlbum = showEntrySelectionDialog("Choose Album", "Select an album to add the song to:",
+        Album selectedAlbum = showEntrySelectionDialogAlbum("Choose Album", "Select an album to add the song to:",
                 albumCollection.getMusicEntries().toArray());
         if (selectedAlbum == null) {
-            return; // user canceled
+            return;
         }
 
+        performAddSongToAlbum(selectedSong, selectedAlbum);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds a slected song to a selected album
+    private void performAddSongToAlbum(Song selectedSong, Album selectedAlbum) {
         if (selectedAlbum.addSong(selectedSong)) {
             JOptionPane.showMessageDialog(this,
                     "Added \"" + selectedSong.getTitle() + "\" to album \"" + selectedAlbum.getTitle() + "\".",
@@ -199,7 +238,7 @@ public class MusicReviewAppGUI extends JFrame {
             return;
         }
 
-        Album selectedAlbum = showEntrySelectionDialog("Choose Album", "Select an album to view its songs:",
+        Album selectedAlbum = showEntrySelectionDialogAlbum("Choose Album", "Select an album to view its songs:",
                 albumCollection.getMusicEntries().toArray());
 
         if (selectedAlbum == null) {
@@ -221,7 +260,10 @@ public class MusicReviewAppGUI extends JFrame {
             jsonWriterAlbums.write(albumCollection);
             jsonWriterAlbums.close();
 
-            JOptionPane.showMessageDialog(this, "Collections successfully saved!");
+            JOptionPane.showMessageDialog(this, "Collections successfully saved!", 
+                "Save Success", 
+                JOptionPane.INFORMATION_MESSAGE, 
+                emojiIcon);
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Error: Unable to save collection.", "Error",
                     JOptionPane.ERROR_MESSAGE);
@@ -239,7 +281,10 @@ public class MusicReviewAppGUI extends JFrame {
             populateModel(songModel, songCollection);
             populateModel(albumModel, albumCollection);
 
-            JOptionPane.showMessageDialog(this, "Collections successfully loaded!");
+            JOptionPane.showMessageDialog(this, "Collections successfully loaded!",
+                    "Load Success",
+                    JOptionPane.INFORMATION_MESSAGE,
+                    catIcon);
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Error: Unable to load collection.", "Error",
                     JOptionPane.ERROR_MESSAGE);
@@ -280,31 +325,44 @@ public class MusicReviewAppGUI extends JFrame {
         }
 
         MusicEntry entry = list.getModel().getElementAt(index);
+
+        Double score = promptForValidScore(entry);
+        if (score == null) {
+            return;
+        }
+
+        String review = JOptionPane.showInputDialog(this, "Enter review:", entry.getReview());
+        if (review == null) {
+            return; // user canceled
+        }
+
+        entry.setReview(score, review);
+        list.repaint(); // Repaint list to show new score
+    }
+
+    // EFFECTS: prompts the user for a score (0.0 - 5.0) for the given entry.
+    // Returns the valid double score, or returns null if the user cancels
+    // or provides an invalid number.
+    private Double promptForValidScore(MusicEntry entry) {
         String scoreInput = JOptionPane.showInputDialog(this, "Enter score [0.0 - 5.0]:", entry.getScore());
         if (scoreInput == null) {
-            return; // user canceled
+            return null; // User canceled
         }
 
         try {
             double score = Double.parseDouble(scoreInput);
             if (score < 0.0 || score > 5.0) {
-                throw new NumberFormatException(); // Trigger catch block
+                throw new NumberFormatException();
             }
-
-            String review = JOptionPane.showInputDialog(this, "Enter review:", entry.getReview());
-            if (review == null) {
-                return; // user canceled
-            }
-
-            entry.setReview(score, review);
-            list.repaint(); // Repaint list to show new score
+            return score; // Valid score found
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Invalid score. Please enter a number between 0.0 and 5.0.",
                     "Error", JOptionPane.ERROR_MESSAGE);
+            return null; // Invalid input, stop processing
         }
     }
 
-    // MODIFIES: this (song/album collection and song/album model)
+    // MODIFIES: this
     // EFFECTS: handles the logic for deleting a selected list entry
     private void handleDeleteEntry(JList<MusicEntry> list, DefaultListModel<MusicEntry> model,
             MusicCollection collection) {
@@ -366,8 +424,8 @@ public class MusicReviewAppGUI extends JFrame {
 
     // EFFECTS: shows a dialog to select an entry from a list. Returns selected
     // entry or null.
-    private <T> T showEntrySelectionDialog(String title, String message, Object[] entries) {
-        return (T) JOptionPane.showInputDialog(
+    private Album showEntrySelectionDialogAlbum(String title, String message, Object[] entries) {
+        Object selected = JOptionPane.showInputDialog(
                 this,
                 message,
                 title,
@@ -375,6 +433,29 @@ public class MusicReviewAppGUI extends JFrame {
                 null,
                 entries,
                 null);
+
+        if (selected instanceof Album) {
+            return (Album) selected;
+        }
+        return null;
+    }
+
+    // EFFECTS: shows a dialog to select an entry from a list. Returns selected
+    // entry or null.
+    private Song showEntrySelectionDialogSong(String title, String message, Object[] entries) {
+        Object selected = JOptionPane.showInputDialog(
+                this,
+                message,
+                title,
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                entries,
+                null);
+
+        if (selected instanceof Song) {
+            return (Song) selected;
+        }
+        return null;
     }
 
     // MODIFIES: this (albumCollection)
@@ -417,7 +498,7 @@ public class MusicReviewAppGUI extends JFrame {
             return;
         }
 
-        Song songToRemove = showEntrySelectionDialog("Remove Song", "Select a song to remove:",
+        Song songToRemove = showEntrySelectionDialogSong("Remove Song", "Select a song to remove:",
                 selectedAlbum.getSongs().toArray());
 
         if (songToRemove != null) {

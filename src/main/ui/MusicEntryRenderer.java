@@ -45,8 +45,6 @@ public class MusicEntryRenderer extends JPanel implements ListCellRenderer<Music
             boolean cellHasFocus) {
 
         // // Display title, artist, and score
-        // String display = value.getTitle() + " — " + value.getArtist()
-        //         + "   ⭐ " + String.format("%.1f", value.getScore()) + "/5.0";
         titleLabel.setText(value.getTitle());
         artistLabel.setText(value.getArtist());
         scoreLabel.setText("⭐ " + String.format("%.1f", value.getScore()) + "/5.0");
