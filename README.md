@@ -36,4 +36,21 @@ I enjoy listening to music and in particular I am trying to get into and enjoy a
 - You can save the state of my application by clicking the `Save` button.
 - You can reload the state of my application by clicking the `Load` button.
 
+
+## Phase 4: Task 2 (`\` for markdown)
+Entry Created: [Song] One More Time by Daft Punk\
+Entry Added: [Song] One More Time by Daft Punk\
+Entry Created: [Song] Rock With You by Michael Jackson\
+Entry Added: [Song] Rock With You by Michael Jackson\
+Entry Created: [Album] Lonerism by Tame Impala\
+Entry Added: [Album] Lonerism by Tame Impala\
+Entry Created: [Album] Parachutes by Coldplay\
+Entry Added: [Album] Parachutes by Coldplay\
+Entry Created: [Song] Shiver by Coldplay\
+Entry Added: [Song] Shiver by Coldplay\
+Entry Created: [Song] Lost In Yesterday by Tame Impala\
+Entry Added: [Song] Lost In Yesterday by Tame Impala\
+Song Added To Album: [Song] Shiver by Coldplay added to [Album] Parachutes by Coldplay\
+Song Added To Album: [Song] Lost In Yesterday by Tame Impala added to [Album] Lonerism by Tame Impala\
+
 An example of text with **bold** and *italic* fonts.  
