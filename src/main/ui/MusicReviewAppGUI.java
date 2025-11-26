@@ -3,10 +3,8 @@ package ui;
 import javax.swing.*;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
-import model.Album;
-import model.MusicCollection;
-import model.MusicEntry;
-import model.Song;
+import model.*;
+import model.Event;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -64,7 +62,7 @@ public class MusicReviewAppGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: initializes main window and its panels
     private void initializeGraphics() {
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setSize(1000, 600);
         setLayout(new BorderLayout(10, 10));
 
@@ -73,6 +71,14 @@ public class MusicReviewAppGUI extends JFrame {
 
         setLocationRelativeTo(null);
         setVisible(true);
+
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                printLog(EventLog.getInstance());
+                System.exit(0);
+            }
+        });
     }
 
     // EFFECTS: creates and returns a panel containing JLists for songs and albums
@@ -517,4 +523,12 @@ public class MusicReviewAppGUI extends JFrame {
             model.addElement(entry);
         }
     }
+
+    public void printLog(EventLog el) {
+		for (Event next : el) {
+            System.out.println(next.getDescription());
+        }
+
+		repaint();
+	}
 }

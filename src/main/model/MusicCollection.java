@@ -48,12 +48,14 @@ public class MusicCollection implements Writable {
     // EFFECTS: adds the given music entry to the collection
     public void addMusicEntry(MusicEntry musicEntry) {
         musicEntries.add(musicEntry);
+        EventLog.getInstance().logEvent(new Event("Entry Added: " + musicEntry.toString()));
     }
 
     // MODIFIES: this
     // EFFECTS: removes the given music entry to the collection
     public void removeMusicEntry(MusicEntry musicEntry) {
         musicEntries.remove(musicEntry);
+        EventLog.getInstance().logEvent(new Event("Entry Removed: " + musicEntry.toString()));
     }
 
     // EFFECTS: if collections contains any music entries with the

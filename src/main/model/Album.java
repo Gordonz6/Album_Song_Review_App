@@ -22,6 +22,7 @@ public class Album extends MusicEntry {
     public Album(String title, String artist) {
         super(title, artist);
         songs = new ArrayList<Song>();
+        EventLog.getInstance().logEvent(new Event("Entry Created: " + toString()));
     }
 
     // REQUIRES: song is not null
@@ -34,6 +35,8 @@ public class Album extends MusicEntry {
                 return false;
             }
         }
+
+        EventLog.getInstance().logEvent(new Event("Song Added To Album: " + song.toString() + " added to " + toString()));
         songs.add(song);
         return true;
     }
@@ -42,6 +45,7 @@ public class Album extends MusicEntry {
     // MODIFIES: this
     // EFFECTS: removes the given song from this album's list of songs.
     public void removeSong(Song song) {
+        EventLog.getInstance().logEvent(new Event("Song Removed From Album: " + song.toString() + " removed from " + toString()));
         songs.remove(song);
     }
 
