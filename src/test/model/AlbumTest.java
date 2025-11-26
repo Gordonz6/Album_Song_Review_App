@@ -23,7 +23,7 @@ public class AlbumTest {
         testAlbum = new Album("Room On Fire", "The Strokes");
         testSong1 = new Song("Reptilia", "The Strokes");
         testSong2 = new Song("Automatic Stop", "The Strokes");
-        testSong3= new Song("Reptilia", "The Brokes");
+        testSong3 = new Song("Reptilia", "The Brokes");
         testSong1dupe1 = new Song("reptilia", "The Strokes");
         testSong1dupe2 = new Song("reptilia", "the strokes");
     }

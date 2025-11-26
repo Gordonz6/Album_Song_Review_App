@@ -36,7 +36,8 @@ public class Album extends MusicEntry {
             }
         }
 
-        EventLog.getInstance().logEvent(new Event("Song Added To Album: " + song.toString() + " added to " + toString()));
+        EventLog.getInstance().logEvent(new Event("Song Added To Album: " + song.toString() 
+                + " added to " + toString()));
         songs.add(song);
         return true;
     }
@@ -45,7 +46,8 @@ public class Album extends MusicEntry {
     // MODIFIES: this
     // EFFECTS: removes the given song from this album's list of songs.
     public void removeSong(Song song) {
-        EventLog.getInstance().logEvent(new Event("Song Removed From Album: " + song.toString() + " removed from " + toString()));
+        EventLog.getInstance().logEvent(new Event("Song Removed From Album: " + song.toString() 
+                + " removed from " + toString()));
         songs.remove(song);
     }
 
