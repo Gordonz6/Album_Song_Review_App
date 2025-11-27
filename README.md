@@ -38,19 +38,30 @@ I enjoy listening to music and in particular I am trying to get into and enjoy a
 
 
 ## Phase 4: Task 2 (`\` for markdown)
-Entry Created: [Song] One More Time by Daft Punk\
-Entry Added: [Song] One More Time by Daft Punk\
-Entry Created: [Song] Rock With You by Michael Jackson\
-Entry Added: [Song] Rock With You by Michael Jackson\
-Entry Created: [Album] Lonerism by Tame Impala\
-Entry Added: [Album] Lonerism by Tame Impala\
-Entry Created: [Album] Parachutes by Coldplay\
-Entry Added: [Album] Parachutes by Coldplay\
-Entry Created: [Song] Shiver by Coldplay\
-Entry Added: [Song] Shiver by Coldplay\
-Entry Created: [Song] Lost In Yesterday by Tame Impala\
-Entry Added: [Song] Lost In Yesterday by Tame Impala\
-Song Added To Album: [Song] Shiver by Coldplay added to [Album] Parachutes by Coldplay\
-Song Added To Album: [Song] Lost In Yesterday by Tame Impala added to [Album] Lonerism by Tame Impala\
+-------------------------------
+Wed Nov 26 16:20:59 PST 2025
+Entry Added: [Song] One More Time by Daft Punk
+-------------------------------
+Wed Nov 26 16:21:12 PST 2025
+Entry Added: [Song] Rock With You by Michael Jackson
+-------------------------------
+Wed Nov 26 16:21:24 PST 2025
+Entry Added: [Album] Lonerism by Tame Impala
+-------------------------------
+Wed Nov 26 16:21:40 PST 2025
+Entry Added: [Album] Parachutes by Coldplay
+-------------------------------
+Wed Nov 26 16:21:49 PST 2025
+Entry Added: [Song] Shiver by Coldplay
+-------------------------------
+Wed Nov 26 16:21:55 PST 2025
+Song Added To Album: [Song] Shiver by Coldplay added to [Album] Parachutes by Coldplay
+-------------------------------
+Wed Nov 26 16:22:09 PST 2025
+Entry Added: [Song] Lost In Yesterday by Tame Impala
+-------------------------------
+Wed Nov 26 16:22:17 PST 2025
+Song Added To Album: [Song] Lost In Yesterday by Tame Impala added to [Album] Lonerism by Tame Impala
+-------------------------------
 
 An example of text with **bold** and *italic* fonts.  

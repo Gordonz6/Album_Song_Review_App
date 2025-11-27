@@ -14,7 +14,6 @@ public class Song extends MusicEntry {
     public Song(String title, String artist) {
         // stub
         super(title, artist);
-        EventLog.getInstance().logEvent(new Event("Entry Created: " + toString()));
     }
 
     // EFFECTS: returns a string summary of this item

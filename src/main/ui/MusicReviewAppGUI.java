@@ -525,8 +525,10 @@ public class MusicReviewAppGUI extends JFrame {
     }
 
     public void printLog(EventLog el) {
+        System.out.println("-------------------------------");
         for (Event next : el) {
-            System.out.println(next.getDescription());
+            System.out.println(next);
+            System.out.println("-------------------------------");
         }
 
         repaint();

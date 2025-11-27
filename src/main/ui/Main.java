@@ -8,5 +8,8 @@ public class Main {
         System.out.println("Welcome to my project!");
         // new MusicReviewApp();
         new MusicReviewAppGUI();
+        // for (Event next : EventLog.getInstance()) {
+        //     System.out.println(next);
+        // }
     }
 }

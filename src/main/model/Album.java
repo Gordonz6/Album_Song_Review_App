@@ -22,7 +22,6 @@ public class Album extends MusicEntry {
     public Album(String title, String artist) {
         super(title, artist);
         songs = new ArrayList<Song>();
-        EventLog.getInstance().logEvent(new Event("Entry Created: " + toString()));
     }
 
     // REQUIRES: song is not null
