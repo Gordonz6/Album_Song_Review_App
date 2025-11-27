@@ -37,8 +37,6 @@ public class MusicReviewApp {
     private void runMusicReview() {
         songCollection = new MusicCollection();
         albumCollection = new MusicCollection();
-        songCollection = new MusicCollection();
-        albumCollection = new MusicCollection();
         songWriter = new JsonWriter(SONGS_STORE);
         songReader = new JsonReader(SONGS_STORE);
         albumWriter = new JsonWriter(ALBUMS_STORE);

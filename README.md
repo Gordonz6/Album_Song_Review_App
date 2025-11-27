@@ -37,7 +37,7 @@ I enjoy listening to music and in particular I am trying to get into and enjoy a
 - You can reload the state of my application by clicking the `Load` button.
 
 
-## Phase 4: Task 2 (`\` for markdown)
+## Phase 4: Task 2
 -------------------------------
 Wed Nov 26 16:20:59 PST 2025
 Entry Added: [Song] One More Time by Daft Punk
@@ -63,5 +63,10 @@ Entry Added: [Song] Lost In Yesterday by Tame Impala
 Wed Nov 26 16:22:17 PST 2025
 Song Added To Album: [Song] Lost In Yesterday by Tame Impala added to [Album] Lonerism by Tame Impala
 -------------------------------
+
+## Phase 4: Task 3
+If I had more time, I would probably refactor the design to extract the data management logic from the ui classes (MusicReviewApp and MusicReviewAppGUI) into a separate MusicDataManager class or something of that sort. Currently, there is a lot of code duplication between the console and GUI applications with both classes independently maintaining MusicCollection fields, instantiating JsonWriter/JsonReader, and handling the logic for saving and loading data. By moving this state and behavior into a dedicated manager class, I would better adhere to the single responsibility principle. This would ensure the GUI class focuses solely on display and event handling, while the new manager class handles the business logic, making the application easier to test and reducing the risk of inconsistencies between the two interfaces.
+
+Additionally, I would refactor the MusicCollection class to remove the reliance on `instanceof` checks found in methods like getSongs() and getAlbums(). The current implementation iterates through the generic musicEntries list and manually checks the type of each object to filter them. This violates the open-closed Principle. So, if I wanted to add a new media type in the future like a podcast, I would be forced to modify the MusicCollection code to recognize it. A refactoring might involve maintaining separate internal lists for specific types upon insertion to make the system more extensible.
 
 An example of text with **bold** and *italic* fonts.  

@@ -1,6 +1,8 @@
 package ui;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.Event;
+import model.EventLog;
 
 @ExcludeFromJacocoGeneratedReport
 public class Main {
@@ -8,8 +10,5 @@ public class Main {
         System.out.println("Welcome to my project!");
         // new MusicReviewApp();
         new MusicReviewAppGUI();
-        // for (Event next : EventLog.getInstance()) {
-        //     System.out.println(next);
-        // }
     }
 }
